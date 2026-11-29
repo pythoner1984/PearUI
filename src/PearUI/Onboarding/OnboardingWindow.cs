@@ -41,11 +41,11 @@ public sealed class OnboardingWindow : OverlayWindow
 
     public OnboardingWindow() : base(SurfaceKind.Popup, noActivate: false)
     {
-        Title = "PearUI Welcome";
+        Title = "欢迎使用 PearUI";
         FallbackCornerRadius = 12;
 
-        _back = FlatButton("Back", () => Step(-1));
-        _next = AccentButton("Continue", () => { if (_index == _pages.Count - 1) Finish(); else Step(1); });
+        _back = FlatButton("上一步", () => Step(-1));
+        _next = AccentButton("继续", () => { if (_index == _pages.Count - 1) Finish(); else Step(1); });
 
         BuildPages();
         Content = BuildShell();
@@ -230,40 +230,40 @@ public sealed class OnboardingWindow : OverlayWindow
     private void BuildPages()
     {
         _pages.Add(() => Page(Hero("pear"),
-            "Welcome to PearUI",
-            "The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, " +
+            "欢迎使用 PearUI",
+            "将 Mac、Linux 与 Windows 的精粹融合于一体：来自 Mac 的顶部菜单栏、程序坞 (Dock)、聚焦搜索与控制中心，" +
             "and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. " +
             "Let's take a quick look around. It takes less than a minute."));
 
         _pages.Add(() => Page(Hero("dock"),
-            "Your menu bar and Dock",
-            "The menu bar on top shows the active app, battery, Wi‑Fi, volume and the clock. " +
+            "菜单栏与程序坞 (Dock)",
+            "顶部菜单栏展示当前前台应用名、电池电量、Wi‑Fi 网络、音量滑块以及时钟。" +
             "The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. " +
             "Right-click any icon for more.",
             Hint("", "Dock", "Push the pointer to the bottom edge of the screen")));
 
         _pages.Add(() => Page(Hero("search"),
-            "Find anything, fast",
-            "Search apps, files, settings and even do quick math. Or see every app on one screen and organize them into folders.",
-            Shortcut(KeysOf(S.LauncherHotkey), "Search"),
+            "快速搜索与应用启动台",
+            "极速搜索应用、文件、系统设置，甚至进行即时数学计算；或在全屏启动台中浏览所有应用并分类到文件夹中。",
+            Shortcut(KeysOf(S.LauncherHotkey), "全局搜索"),
             Shortcut(new[] { "Win" }, "All Apps"),
-            Shortcut(KeysOf(S.AllAppsHotkey), "All Apps")));
+            Shortcut(KeysOf(S.AllAppsHotkey), "全部应用启动台")));
 
         _pages.Add(() => Page(Hero("control"),
-            "Control Center",
-            "Click the toggle icon in the menu bar for volume, brightness, dark mode and media. " +
+            "控制中心",
+            "点击顶部菜单栏中的控制开关图标，即可快速调节音量、屏幕亮度、切换深色模式及媒体播放播控。" +
             "Click Wi‑Fi or Bluetooth to turn them on or off, and right-click them to pick a network or device.",
             Hint("", "Wi‑Fi and Bluetooth", "Left-click turns on or off, right-click chooses")));
 
         _pages.Add(() => Page(Hero("stage"),
-            "Stage Manager and gestures",
-            "Turn on Stage Manager in Control Center to keep one app in focus. Push the pointer to the left edge to bring the others back. " +
+            "台前调度与桌面手势",
+            "在控制中心中开启“台前调度”，让当前正在使用的应用保持在中央，鼠标推至屏幕左边缘可随时唤出其他缩略图窗口。" +
             "In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.",
             Hint("", "Hot corners", "Bottom-left: all windows. Bottom-right: show the desktop")));
 
         _pages.Add(() => Page(Hero("desktops"),
-            "Works like a Linux window manager",
-            "Like i3, Hyprland or GNOME: your windows live on numbered desktops, and you move between them and carry windows along " +
+            "如 Linux 平铺管理器般的虚拟桌面体验",
+            "就像 i3、Hyprland 或 GNOME 一样：窗口分布在数字编号的虚拟桌面上，随时通过快捷键平滑切换或移动窗口，" +
             "without touching the mouse. Every key is a shortcut you can change in Settings \u2192 Shortcuts.",
             Shortcut(new[] { "Win", "1 \u2026 0" }, "Go to desktop 1\u201310"),
             Shortcut(new[] { "Win", "Shift", "1 \u2026 0" }, "Move the window to a desktop"),
@@ -271,20 +271,20 @@ public sealed class OnboardingWindow : OverlayWindow
             Hint("\uE7C4", "Dock order", "Windows are numbered like the Dock: left to right, pinned apps first")));
 
         _pages.Add(() => Page(Hero("terminal"),
-            "A few extras",
-            "A frosted Terminal that remembers your commands, a clipboard history you can search, " +
+            "更多强大特性",
+            "带磨砂毛玻璃质感并能记录历史命令的极速终端、可全文检索的剪贴板历史记录，" +
             "and previews of an app's windows when you hover its icon in the Dock.",
-            Shortcut(KeysOf(KeysFor("terminal", "Win+T")), "Terminal"),
-            Shortcut(KeysOf(KeysFor("clipboard", "Win+Shift+V")), "Clipboard history"),
+            Shortcut(KeysOf(KeysFor("terminal", "Win+T")), "极速终端"),
+            Shortcut(KeysOf(KeysFor("clipboard", "Win+Shift+V")), "剪贴板历史"),
             Hint("\uE7C4", "Window previews", "Hover over a Dock icon to peek at its windows")));
 
         _pages.Add(PersonalizePage);
         _pages.Add(WallpaperPage);
 
         _pages.Add(() => Page(Hero("check"),
-            "You're all set",
-            "Everything is ready. You can change any of this later from the pear menu → PearUI Settings, " +
-            "and bring this tour back from the same menu."));
+            "全部准备就绪",
+            "PearUI 现已完成初始化配置。您可以随时在左上角 Pear 菜单 → PearUI 偏好设置中调整任何选项，" +
+            "也可在同一菜单中再次唤出本新手指引。祝您使用愉快！"));
     }
 
     private UIElement Page(UIElement hero, string title, string body, params UIElement[] extras)
@@ -461,29 +461,29 @@ public sealed class OnboardingWindow : OverlayWindow
     {
         var s = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(54, 26, 54, 0), Width = 520 };
 
-        var title = new TextBlock { Text = "Make it yours", FontSize = 29, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center };
+        var title = new TextBlock { Text = "个性化外观偏好", FontSize = 29, FontWeight = FontWeights.SemiBold, TextAlignment = TextAlignment.Center };
         title.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Display");
         title.SetResourceReference(TextBlock.ForegroundProperty, "Brush.Text");
         s.Children.Add(title);
 
-        var sub = new TextBlock { Text = "Changes apply right away. You can adjust them any time in Settings.", FontSize = 14, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 8, 0, 20) };
+        var sub = new TextBlock { Text = "所有更改即刻生效。您随时可以在设置中重新调整。", FontSize = 14, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 8, 0, 20) };
         sub.SetResourceReference(TextBlock.ForegroundProperty, "Brush.SecondaryText");
         s.Children.Add(sub);
 
         // Appearance
-        s.Children.Add(SettingRow("Appearance", Segmented(new[] { "System", "Light", "Dark" }, () => S.Theme ?? "System", v =>
+        s.Children.Add(SettingRow("外观主题", Segmented(new[] { "跟随系统", "浅色", "深色" }, () => S.Theme ?? "System", v =>
         {
             S.Theme = v;
             SettingsStore.Save();
         })));
 
         // Accent color
-        s.Children.Add(SettingRow("Accent color", Swatches()));
+        s.Children.Add(SettingRow("强调色彩", Swatches()));
 
         s.Children.Add(Divider());
-        s.Children.Add(SwitchRow("Start PearUI as soon as I sign in", S.StartWithWindows, v => { S.StartWithWindows = v; SettingsStore.Save(); }));
-        s.Children.Add(SwitchRow("Windows key opens All Apps instead of Start", S.ReplaceStartMenu, v => { S.ReplaceStartMenu = v; SettingsStore.Save(); }));
-        s.Children.Add(SwitchRow("Hide the Windows taskbar", S.HideTaskbar, v => { S.HideTaskbar = v; SettingsStore.Save(); }));
+        s.Children.Add(SwitchRow("开机登录后自动启动 PearUI", S.StartWithWindows, v => { S.StartWithWindows = v; SettingsStore.Save(); }));
+        s.Children.Add(SwitchRow("按 Windows 键打开全部应用启动台 (而非开始菜单)", S.ReplaceStartMenu, v => { S.ReplaceStartMenu = v; SettingsStore.Save(); }));
+        s.Children.Add(SwitchRow("隐藏 Windows 原生任务栏", S.HideTaskbar, v => { S.HideTaskbar = v; SettingsStore.Save(); }));
         return s;
     }
 
@@ -493,10 +493,10 @@ public sealed class OnboardingWindow : OverlayWindow
         var s = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(36, 20, 36, 0), Width = Width - 72 };
 
         var titleRow = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center };
-        var title = new TextBlock { Text = "Pick a wallpaper", FontSize = 29, FontWeight = FontWeights.SemiBold };
+        var title = new TextBlock { Text = "挑选精美壁纸", FontSize = 29, FontWeight = FontWeights.SemiBold };
         title.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Display");
         title.SetResourceReference(TextBlock.ForegroundProperty, "Brush.Text");
-        var pillText = new TextBlock { Text = "Optional", FontSize = 11.5, FontWeight = FontWeights.Medium };
+        var pillText = new TextBlock { Text = "可选", FontSize = 11.5, FontWeight = FontWeights.Medium };
         pillText.SetResourceReference(TextBlock.ForegroundProperty, "Brush.SecondaryText");
         var pill = new Border { CornerRadius = new CornerRadius(9), Padding = new Thickness(9, 2, 9, 3), Margin = new Thickness(12, 7, 0, 0), VerticalAlignment = VerticalAlignment.Center, Child = pillText };
         pill.SetResourceReference(Border.BackgroundProperty, "Brush.Field");
@@ -506,7 +506,7 @@ public sealed class OnboardingWindow : OverlayWindow
 
         var sub = new TextBlock
         {
-            Text = "Wallpapers from macOS, Windows and Linux, fetched from the internet. Click one to set it, or just continue to keep yours.",
+            Text = "精选来自 macOS、Windows 与 Linux 的经典高清壁纸。点击任意壁纸即可设为当前桌面，或直接点击继续以保留当前壁纸。",
             FontSize = 14, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 8, 0, 4),
         };
         sub.SetResourceReference(TextBlock.ForegroundProperty, "Brush.SecondaryText");

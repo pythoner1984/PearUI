@@ -250,30 +250,30 @@ public sealed class MacContextMenu : IDisposable
 
         var list = new List<GlassMenu.Entry>
         {
-            Item(multiple ? "Open" : isDir ? "Open Folder" : "Open", () => { foreach (var p in paths) Launch.Open(p); }),
+            Item(multiple ? "打开" : isDir ? "打开文件夹" : "打开", () => { foreach (var p in paths) Launch.Open(p); }),
         };
         if (!multiple)
         {
-            if (isDir) list.Add(Item("Open in Terminal", () => Launch.Terminal(true, first)));
-            if (!isDir) list.Add(Item("Open With…", () => Process.Start(new ProcessStartInfo("rundll32.exe", "shell32.dll,OpenAs_RunDLL " + first) { UseShellExecute = false })));
-            list.Add(Item("Quick Look " + label, () => QuickLook.Instance.ShowFor(first, window), "Space"));
+            if (isDir) list.Add(Item("在终端中打开", () => Launch.Terminal(true, first)));
+            if (!isDir) list.Add(Item("打开方式…", () => Process.Start(new ProcessStartInfo("rundll32.exe", "shell32.dll,OpenAs_RunDLL " + first) { UseShellExecute = false })));
+            list.Add(Item("快速预览 " + label,  () => QuickLook.Instance.ShowFor(first, window), "Space"));
         }
         list.Add(null);
-        list.Add(Item(multiple ? $"Move {paths.Count} Items to Trash" : "Move to Trash", () => _ = FileOps.RecycleAsync(paths), "Del"));
+        list.Add(Item(multiple ? $"将这 {paths.Count} 个项目移到废纸篓" : "移到废纸篓", () => _ = FileOps.RecycleAsync(paths), "Del"));
         list.Add(null);
         if (!multiple)
         {
-            list.Add(Item("Get Info", () => ShowProperties(first), "Alt+Enter"));
-            list.Add(Item("Rename", () => Keys.SendTo(window, 0x71 /*F2*/), "F2"));
-            list.Add(Item("Compress " + label, () => Compress(first)));
-            if (!isDir) list.Add(Item("Duplicate", () => Duplicate(first)));
+            list.Add(Item("显示简介", () => ShowProperties(first), "Alt+Enter"));
+            list.Add(Item("重命名", () => Keys.SendTo(window, 0x71 /*F2*/), "F2"));
+            list.Add(Item("压缩 " + label, () => Compress(first)));
+            if (!isDir) list.Add(Item("制作复本", () => Duplicate(first)));
             list.Add(null);
         }
-        list.Add(Item("Copy " + label, () => Keys.SendTo(window, Keys.Ctrl, (byte)'C'), "Ctrl+C"));
-        list.Add(Item(multiple ? "Copy Paths" : "Copy as Path", () => System.Windows.Clipboard.SetText(string.Join(Environment.NewLine, paths))));
-        if (!multiple) list.Add(Item("Show in Folder", () => Launch.RevealInExplorer(first)));
+        list.Add(Item("拷贝 " + label, () => Keys.SendTo(window, Keys.Ctrl, (byte)'C'), "Ctrl+C"));
+        list.Add(Item(multiple ? "拷贝所有路径" : "拷贝文件路径", () => System.Windows.Clipboard.SetText(string.Join(Environment.NewLine, paths))));
+        if (!multiple) list.Add(Item("在文件夹中显示", () => Launch.RevealInExplorer(first)));
         list.Add(null);
-        list.Add(Item("Show More Options…", () => Replay(true), "Shift+Right-click"));
+        list.Add(Item("显示更多选项 (传统右键菜单)…", () => Replay(true), "Shift+右键"));
         return list;
     }
 
@@ -283,26 +283,26 @@ public sealed class MacContextMenu : IDisposable
         try { canPaste = System.Windows.Clipboard.ContainsFileDropList(); } catch { }
         var list = new List<GlassMenu.Entry>
         {
-            Item("New Folder", () => NewFolder(folder), "Ctrl+Shift+N"),
-            Item("New Text Document", () => NewTextFile(folder)),
+            Item("新建文件夹", () => NewFolder(folder), "Ctrl+Shift+N"),
+            Item("新建文本文档", () => NewTextFile(folder)),
             null,
-            Item("Paste", () => Keys.SendTo(window, Keys.Ctrl, (byte)'V'), "Ctrl+V", canPaste),
+            Item("粘贴", () => Keys.SendTo(window, Keys.Ctrl, (byte)'V'), "Ctrl+V", canPaste),
             null,
-            Item("Get Info", () => ShowProperties(folder)),
-            Item("Open in Terminal", () => Launch.Terminal(true, folder)),
+            Item("显示简介", () => ShowProperties(folder)),
+            Item("在终端中打开", () => Launch.Terminal(true, folder)),
         };
         if (desktop)
         {
             list.Add(null);
-            list.Add(Item("Change Wallpaper…", () => Launch.Settings("personalization-background")));
-            list.Add(Item("Display Settings…", () => Launch.Settings("display")));
+            list.Add(Item("更换壁纸…", () => Launch.Settings("personalization-background")));
+            list.Add(Item("显示设置…", () => Launch.Settings("display")));
         }
         else
         {
-            list.Add(Item("Refresh", () => Keys.SendTo(window, 0x74 /*F5*/), "F5"));
+            list.Add(Item("刷新", () => Keys.SendTo(window, 0x74 /*F5*/), "F5"));
         }
         list.Add(null);
-        list.Add(Item("Show More Options…", () => Replay(true), "Shift+Right-click"));
+        list.Add(Item("显示更多选项 (传统右键菜单)…", () => Replay(true), "Shift+右键"));
         return list;
     }
 

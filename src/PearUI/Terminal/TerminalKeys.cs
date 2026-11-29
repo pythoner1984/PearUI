@@ -10,19 +10,19 @@ internal static class TerminalKeys
 
     public static readonly IReadOnlyList<Def> All = new List<Def>
     {
-        new("new-tab", "New tab", "Ctrl+Shift+T"),
-        new("new-powershell-tab", "New PowerShell tab", "Ctrl+Shift+P"),
-        new("shell-menu", "Choose a shell for a new tab", "Ctrl+Shift+N"),
-        new("close-tab", "Close tab", "Ctrl+Shift+W"),
-        new("next-tab", "Next tab", "Ctrl+Tab"),
-        new("previous-tab", "Previous tab", "Ctrl+Shift+Tab"),
-        new("history", "Command history", "Ctrl+Shift+H"),
-        new("clear", "Clear the screen", "Ctrl+K"),
-        new("copy", "Copy", "Ctrl+Shift+C"),
-        new("paste", "Paste", "Ctrl+V"),
-        new("zoom-in", "Zoom in", "Ctrl+="),
-        new("zoom-out", "Zoom out", "Ctrl+-"),
-        new("zoom-reset", "Reset zoom", "Ctrl+0"),
+        new("new-tab", "新建标签页", "Ctrl+Shift+T"),
+        new("new-powershell-tab", "新建 PowerShell 标签页", "Ctrl+Shift+P"),
+        new("shell-menu", "选择 Shell 并新建标签页", "Ctrl+Shift+N"),
+        new("close-tab", "关闭当前标签页", "Ctrl+Shift+W"),
+        new("next-tab", "切换至下一个标签页", "Ctrl+Tab"),
+        new("previous-tab", "切换至上一个标签页", "Ctrl+Shift+Tab"),
+        new("history", "命令历史记录", "Ctrl+Shift+H"),
+        new("clear", "清屏", "Ctrl+K"),
+        new("copy", "复制", "Ctrl+Shift+C"),
+        new("paste", "粘贴", "Ctrl+V"),
+        new("zoom-in", "放大字号", "Ctrl+="),
+        new("zoom-out", "缩小字号", "Ctrl+-"),
+        new("zoom-reset", "重置字号", "Ctrl+0"),
     };
 
     public static Def Find(string id) => All.FirstOrDefault(d => d.Id == id);

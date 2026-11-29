@@ -38,44 +38,44 @@ public static class SearchProviders
 {
     private static readonly (string Name, string Uri, string Keywords)[] SettingsPages =
     {
-        ("Wi-Fi", "network-wifi", "wireless internet network"),
-        ("Bluetooth & devices", "bluetooth", "devices mouse headphones"),
-        ("Display", "display", "brightness resolution screen monitor scale night light"),
-        ("Sound", "sound", "volume audio speakers microphone"),
-        ("Notifications", "notifications", "focus do not disturb"),
-        ("Power & battery", "batterysaver", "energy sleep"),
-        ("Installed apps", "appsfeatures", "uninstall programs"),
-        ("Default apps", "defaultapps", "browser"),
-        ("Background", "personalization-background", "wallpaper desktop"),
-        ("Colors", "colors", "dark mode light accent theme"),
-        ("Themes", "themes", "personalization"),
-        ("Network & internet", "network", "ethernet vpn proxy"),
-        ("Windows Update", "windowsupdate", "updates"),
-        ("Privacy & security", "privacy", "permissions"),
-        ("Accounts", "accounts", "user sign-in password"),
-        ("Date & time", "dateandtime", "clock timezone"),
-        ("Language & region", "regionlanguage", "keyboard"),
-        ("Mouse", "mousetouchpad", "pointer cursor"),
-        ("Keyboard", "typing", "typing"),
-        ("Storage", "storagesense", "disk space"),
-        ("Printers & scanners", "printers", "printer"),
-        ("Multitasking", "multitasking", "snap desktops"),
-        ("About this PC", "about", "system info specs"),
+        ("Wi-Fi 无线网络", "network-wifi", "wireless internet network wifi 无线 网络"),
+        ("蓝牙与其他设备", "bluetooth", "devices mouse headphones 蓝牙 鼠标 耳机 设备"),
+        ("显示与屏幕", "display", "brightness resolution screen monitor scale night light 显示 屏幕 亮度 分辨率 夜灯"),
+        ("声音与音频", "sound", "volume audio speakers microphone 声音 音量 扬声器 麦克风"),
+        ("通知与专注助手", "notifications", "focus do not disturb 通知 专注 勿扰"),
+        ("电源与电池", "batterysaver", "energy sleep 电源 电池 睡眠 节电"),
+        ("已安装的应用", "appsfeatures", "uninstall programs 安装 卸载 程序 软件"),
+        ("默认应用", "defaultapps", "browser 默认 浏览器 打开方式"),
+        ("个性化背景", "personalization-background", "wallpaper desktop 背景 壁纸 桌面"),
+        ("颜色与主题色", "colors", "dark mode light accent theme 颜色 深色 浅色 强调色 主题"),
+        ("系统主题", "themes", "personalization 主题 个性化"),
+        ("网络和 Internet", "network", "ethernet vpn proxy 网络 以太网 vpn 代理"),
+        ("Windows 更新", "windowsupdate", "updates 更新 补丁 升级"),
+        ("隐私与安全性", "privacy", "permissions 隐私 安全 权限"),
+        ("账户设置", "accounts", "user sign-in password 账户 登录 密码 用户"),
+        ("日期和时间", "dateandtime", "clock timezone 日期 时间 时区 时钟"),
+        ("语言和区域", "regionlanguage", "keyboard 语言 区域 输入法 键盘"),
+        ("鼠标", "mousetouchpad", "pointer cursor 鼠标 指针 触控板"),
+        ("键盘与输入", "typing", "typing 键盘 打字 输入"),
+        ("存储感知与空间", "storagesense", "disk space 存储 空间 磁盘 垃圾清理"),
+        ("打印机和扫描仪", "printers", "printer 打印机 扫描仪"),
+        ("多任务处理与贴靠", "multitasking", "snap desktops 多任务 贴靠 虚拟桌面"),
+        ("关于本机", "about", "system info specs 关于 系统 配置 硬件"),
     };
 
     private static (string Name, string Glyph, string Keywords, Action Run)[] Commands => new (string, string, string, Action)[]
     {
-        ("PearUI Settings", "", "preferences dock menu bar", () => App.Instance.ShowSettings()),
-        ("Terminal", "", "command prompt shell cmd powershell console", () => Launch.Terminal()),
-        ("Lock Screen", "", "lock", Launch.Lock),
-        ("Sleep", "", "suspend", Launch.Sleep),
-        ("Restart", "", "reboot", Launch.Restart),
-        ("Shut Down", "", "power off shutdown", Launch.ShutDown),
-        ("Log Out", "", "sign out logout", Launch.LogOut),
-        ("Empty Recycle Bin", "", "trash empty", () => Win32.SHEmptyRecycleBin(IntPtr.Zero, null, 0)),
-        ("Task Manager", "", "force quit processes", () => Launch.Open("taskmgr.exe")),
-        ("Toggle Dark Mode", "", "appearance theme light", () => SystemStatus.SetSystemDark(!SystemStatus.IsSystemDark())),
-        ("Quit PearUI", "", "exit close", () => App.Instance.Quit()),
+        ("PearUI 偏好设置", "", "preferences dock menu bar 设置 偏好 程序坞 菜单栏", () => App.Instance.ShowSettings()),
+        ("PearUI 极速终端", "", "command prompt shell cmd powershell console 终端 命令行 控制台", () => Launch.Terminal()),
+        ("锁定屏幕", "", "lock 锁屏 锁定", Launch.Lock),
+        ("睡眠", "", "suspend 睡眠 待机", Launch.Sleep),
+        ("重新启动", "", "reboot 重启 重新启动", Launch.Restart),
+        ("关机", "", "power off shutdown 关机 关闭电脑", Launch.ShutDown),
+        ("注销当前用户", "", "sign out logout 注销 登出 退出登录", Launch.LogOut),
+        ("清倒废纸篓", "", "trash empty 清空 回收站 废纸篓", () => Win32.SHEmptyRecycleBin(IntPtr.Zero, null, 0)),
+        ("任务管理器", "", "force quit processes 任务管理器 进程 强制退出", () => Launch.Open("taskmgr.exe")),
+        ("切换深色/浅色模式", "", "appearance theme light 主题 深色 浅色 暗色 夜间", () => SystemStatus.SetSystemDark(!SystemStatus.IsSystemDark())),
+        ("退出 PearUI", "", "exit close 退出 关闭", () => App.Instance.Quit()),
     };
 
     /// <summary>0 = no match; higher = better.</summary>
@@ -113,7 +113,7 @@ public static class SearchProviders
             string value = calc;
             results.Add(new SearchResult
             {
-                Title = "= " + value, Subtitle = query + "   (Enter to copy)", Category = "Calculator", Glyph = "", Score = 200,
+                Title = "= " + value, Subtitle = query + "   (按 Enter 复制计算结果)", Category = "计算器", Glyph = "", Score = 200,
                 Execute = () => Clipboard.SetText(value),
             });
         }
@@ -126,7 +126,7 @@ public static class SearchProviders
             var entry = app;
             results.Add(new SearchResult
             {
-                Title = app.Name, Category = "Application", Score = s + 10, IconSource = app.IconSource,
+                Title = app.Name, Category = "应用程序", Score = s + 10, IconSource = app.IconSource,
                 Subtitle = app.ExePath,
                 RevealPath = app.ExePath,
                 Execute = () => Launch.Open(entry.Target),
@@ -137,7 +137,7 @@ public static class SearchProviders
         foreach (var c in Commands)
         {
             double s = Score(c.Name, query, c.Keywords);
-            if (s > 0) results.Add(new SearchResult { Title = c.Name, Category = "Command", Glyph = c.Glyph, Score = s, Execute = c.Run });
+            if (s > 0) results.Add(new SearchResult { Title = c.Name, Category = "系统命令", Glyph = c.Glyph, Score = s, Execute = c.Run });
         }
 
         // Settings pages
@@ -147,7 +147,7 @@ public static class SearchProviders
             string uri = p.Uri;
             if (s > 0) results.Add(new SearchResult
             {
-                Title = p.Name, Subtitle = "Settings", Category = "System Settings", Glyph = "", Score = s - 5,
+                Title = p.Name, Subtitle = "Windows 设置", Category = "系统设置", Glyph = "", Score = s - 5,
                 Execute = () => Launch.Settings(uri),
             });
         }
@@ -158,7 +158,7 @@ public static class SearchProviders
         string q = query;
         top.Add(new SearchResult
         {
-            Title = $"Search the web for “{query}”", Category = "Web", Glyph = "", Score = 1,
+            Title = $"在 Web 网页中搜索 “{query}”", Category = "网络搜索", Glyph = "", Score = 1,
             Execute = () => Launch.Open("https://www.bing.com/search?q=" + Uri.EscapeDataString(q)),
         });
         return top;

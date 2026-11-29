@@ -14,7 +14,7 @@
                 <TextBox x:Name="Query" Grid.Column="1" FontSize="22" BorderThickness="0" Background="Transparent"
                          Foreground="{DynamicResource Brush.Text}" CaretBrush="{DynamicResource Brush.Text}"
                          VerticalContentAlignment="Center" TextChanged="Query_TextChanged" PreviewKeyDown="Query_PreviewKeyDown"/>
-                <TextBlock x:Name="Placeholder" Grid.Column="1" Text="Search apps, files, settings…" FontSize="22"
+                <TextBlock x:Name="Placeholder" Grid.Column="1" Text="搜索应用、文件、系统设置…" FontSize="22"
                            Foreground="{DynamicResource Brush.SecondaryText}" VerticalAlignment="Center" Margin="3,0,0,0"
                            IsHitTestVisible="False"/>
             </Grid>
@@ -69,7 +69,7 @@
             </ListBox>
             <Border x:Name="Footer" Padding="16,6,16,8" Visibility="Collapsed">
                 <TextBlock FontSize="11" Foreground="{DynamicResource Brush.SecondaryText}"
-                           Text="↑↓ to navigate   ↵ to open   Ctrl+↵ show in File Explorer   Esc to close"/>
+                           Text="↑↓ 上下选择   ↵ 回车打开   Ctrl+↵ 在资源管理器中显示   Esc 退出"/>
             </Border>
         </StackPanel>
 </shell:OverlayWindow>

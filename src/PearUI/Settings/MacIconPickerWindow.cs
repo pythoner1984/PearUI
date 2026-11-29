@@ -17,7 +17,7 @@ internal sealed class MacIconPickerWindow : Window
     private readonly string _source;
     private readonly Action _applied;
     private readonly TextBox _query = new() { Padding = new Thickness(8, 6, 8, 6), MinWidth = 280 };
-    private readonly Button _search = new() { Content = "Search", Padding = new Thickness(16, 6, 16, 6), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly Button _search = new() { Content = "搜索", Padding = new Thickness(16, 6, 16, 6), Margin = new Thickness(8, 0, 0, 0) };
     private readonly WrapPanel _grid = new() { HorizontalAlignment = HorizontalAlignment.Left };
     private readonly TextBlock _status = new() { Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 6) };
     private CancellationTokenSource _cts;
@@ -33,7 +33,7 @@ internal sealed class MacIconPickerWindow : Window
     {
         _source = source;
         _applied = applied;
-        Title = "macOS Icon – " + appName;
+        Title = "macOS 图标 – " + appName;
         Width = 640; Height = 560;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Topmost = true;
@@ -47,13 +47,13 @@ internal sealed class MacIconPickerWindow : Window
         root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-        root.Children.Add(new TextBlock { Text = "Choose an icon for " + appName, FontSize = 16, FontWeight = FontWeights.SemiBold });
+        root.Children.Add(new TextBlock { Text = "为 " + appName + " 选择高精度 macOS 风格图标", FontSize = 16, FontWeight = FontWeights.SemiBold });
 
         var bar = new DockPanel { Margin = new Thickness(0, 12, 0, 0) };
         DockPanel.SetDock(_search, System.Windows.Controls.Dock.Right);
         bar.Children.Add(_search);
         _query.Text = MacName(appName);
-        _status.Text = "Check the name, then press Search.";
+        _status.Text = "确认应用英文搜索名称，然后点击“搜索”。";
         bar.Children.Add(_query);
         var top = new StackPanel();
         top.Children.Add(bar);
@@ -66,7 +66,7 @@ internal sealed class MacIconPickerWindow : Window
         root.Children.Add(scroll);
 
         var footer = new DockPanel { Margin = new Thickness(0, 10, 0, 0) };
-        var original = new Button { Content = "Use the App's Own Icon", Padding = new Thickness(14, 6, 14, 6) };
+        var original = new Button { Content = "恢复应用原始图标", Padding = new Thickness(14, 6, 14, 6) };
         DockPanel.SetDock(original, System.Windows.Controls.Dock.Right);
         footer.Children.Add(original);
         var credit = new TextBlock { VerticalAlignment = VerticalAlignment.Center, FontSize = 11.5, Opacity = 0.6 };
@@ -124,12 +124,12 @@ internal sealed class MacIconPickerWindow : Window
         _cts = new CancellationTokenSource();
         var ct = _cts.Token;
         _grid.Children.Clear();
-        _status.Text = "Searching…";
+        _status.Text = "正在从 macOSicons.com 搜索图标…";
         try
         {
             var hits = await MacIcons.SearchAsync(q, ct);
             if (ct.IsCancellationRequested) return;
-            _status.Text = hits.Count == 0 ? "No icons found. Try a shorter name." : $"{hits.Count} icons. Click one to use it.  ({MacIcons.UsedThisMonth()} of {MacIcons.FreeMonthlyLimit} free searches used this month)";
+            _status.Text = hits.Count == 0 ? "未找到匹配图标，请尝试缩短搜索词。" : $"找到 {hits.Count} 个精美图标。点击任一图标即可应用。(本月已使用 {MacIcons.UsedThisMonth()} / {MacIcons.FreeMonthlyLimit} 次免费搜索额度)";
             foreach (var hit in hits) _ = AddTile(hit, ct);
         }
         catch (OperationCanceledException) { }

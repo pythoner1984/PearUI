@@ -12,7 +12,7 @@ namespace PearUI.Settings;
 internal sealed class KeyRecordDialog : Window
 {
     private readonly TextBox _keys = new() { IsReadOnly = true, Padding = new Thickness(9, 6, 9, 6), FontFamily = new FontFamily("Cascadia Mono, Consolas"), FontSize = 13 };
-    private readonly Button _record = new() { Content = "Record", Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly Button _record = new() { Content = "录制按键", Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(8, 0, 0, 0) };
     private readonly TextBlock _error = new() { Foreground = new SolidColorBrush(Color.FromRgb(0xE0, 0x44, 0x3A)), Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap, Visibility = Visibility.Collapsed };
     private readonly Func<string, string> _validate;
     private bool _recording;
@@ -43,11 +43,11 @@ internal sealed class KeyRecordDialog : Window
         row.Children.Add(_keys);
         row.Children.Add(_record);
         panel.Children.Add(row);
-        panel.Children.Add(new TextBlock { Text = "Press Record, then the keys you want. Esc cancels.", FontSize = 11.5, Opacity = 0.6, Margin = new Thickness(0, 4, 0, 0) });
+        panel.Children.Add(new TextBlock { Text = "点击“录制按键”，然后在键盘上按下想要的快捷键组合。按 Esc 取消。", FontSize = 11.5, Opacity = 0.6, Margin = new Thickness(0, 4, 0, 0) });
         panel.Children.Add(_error);
 
-        var ok = new Button { Content = "Save", IsDefault = true, Padding = new Thickness(22, 7, 22, 7), Margin = new Thickness(8, 0, 0, 0) };
-        var cancel = new Button { Content = "Cancel", IsCancel = true, Padding = new Thickness(18, 7, 18, 7) };
+        var ok = new Button { Content = "保存", IsDefault = true, Padding = new Thickness(22, 7, 22, 7), Margin = new Thickness(8, 0, 0, 0) };
+        var cancel = new Button { Content = "取消", IsCancel = true, Padding = new Thickness(18, 7, 18, 7) };
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 18, 0, 0) };
         buttons.Children.Add(cancel);
         buttons.Children.Add(ok);
@@ -68,7 +68,7 @@ internal sealed class KeyRecordDialog : Window
     private void StartRecording()
     {
         _recording = true;
-        _record.Content = "Press keys…";
+        _record.Content = "按下键盘按键…";
         _error.Visibility = Visibility.Collapsed;
         StartMenuBlocker.Capture = spec =>
         {
@@ -83,7 +83,7 @@ internal sealed class KeyRecordDialog : Window
         if (!_recording) return;
         _recording = false;
         StartMenuBlocker.Capture = null;
-        _record.Content = "Record";
+        _record.Content = "录制按键";
     }
 
     private void Save()

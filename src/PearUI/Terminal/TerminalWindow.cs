@@ -260,9 +260,9 @@ public sealed class TerminalWindow : Window
     private void BuildToolbar(Grid root)
     {
         Grid.SetColumn(_toolbar, 0);   // the two buttons live at the left of the top bar, always visible
-        _toolbarShell = ToolButton("", "New tab with another shell (Ctrl+Shift+N)", () => ShowShellMenu(_toolbarShell));
+        _toolbarShell = ToolButton("", "选择 Shell 并新建标签页 (Ctrl+Shift+N)", () => ShowShellMenu(_toolbarShell));
         _toolbar.Children.Add(_toolbarShell);
-        _toolbar.Children.Add(ToolButton("", "Command history (Ctrl+Shift+H)", () => ToggleHistory()));
+        _toolbar.Children.Add(ToolButton("", "查看命令历史记录 (Ctrl+Shift+H)", () => ToggleHistory()));
         _top.Children.Add(_toolbar);
     }
 
@@ -290,7 +290,7 @@ public sealed class TerminalWindow : Window
             menu.Items.Add(item);
         }
         menu.Items.Add(new Separator());
-        var refresh = new MenuItem { Header = "Look for shells again" };
+        var refresh = new MenuItem { Header = "重新检测已安装的 Shell" };
         refresh.Click += (_, _) => ShellCatalog.Refresh();
         menu.Items.Add(refresh);
         menu.IsOpen = true;
@@ -307,7 +307,7 @@ public sealed class TerminalWindow : Window
         var shell = ShellCatalog.Find(id);
         if (shell == null) return;
         ShellCatalog.SaveDefault(id);
-        Shell.ShortcutToast.Show("", $"Terminal will start with {shell.Name} next time");
+        Shell.ShortcutToast.Show("", $"终端下次启动将默认使用 {shell.Name}");
     }
 
     // ================= tabs =================
@@ -432,7 +432,7 @@ public sealed class TerminalWindow : Window
         _search.TextChanged += (_, _) => { if (_history.Visibility == Visibility.Visible) FillHistory(); };
         _search.KeyDown += (_, e) => { if (e.Key == Key.Escape) { ToggleHistory(false); e.Handled = true; } };
 
-        var clear = new Button { Content = "Clear", Margin = new Thickness(0, 12, 12, 10), Padding = new Thickness(12, 5, 12, 5), FontSize = 12, Cursor = Cursors.Hand };
+        var clear = new Button { Content = "清空历史", Margin = new Thickness(0, 12, 12, 10), Padding = new Thickness(12, 5, 12, 5), FontSize = 12, Cursor = Cursors.Hand };
         clear.Click += (_, _) => { TerminalHistory.Clear(); FillHistory(); };
         var head = new Grid();
         head.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -444,7 +444,7 @@ public sealed class TerminalWindow : Window
         var scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = _historyList, Margin = new Thickness(6, 0, 6, 6) };
         Grid.SetRow(scroll, 1);
 
-        var foot = new TextBlock { Text = "Click a command to put it on the prompt", FontSize = 11.5, Margin = new Thickness(14, 6, 14, 10), Opacity = 0.55 };
+        var foot = new TextBlock { Text = "点击任意历史命令可填入当前命令行提示符", FontSize = 11.5, Margin = new Thickness(14, 6, 14, 10), Opacity = 0.55 };
         Grid.SetRow(foot, 2);
 
         layout.Children.Add(head);
@@ -489,7 +489,7 @@ public sealed class TerminalWindow : Window
         {
             _historyList.Children.Add(new TextBlock
             {
-                Text = q.Length > 0 ? "No matching commands" : "Commands you run will show up here",
+                Text = q.Length > 0 ? "未找到匹配的命令" : "暂无历史，执行过的命令将展示在这里",
                 Foreground = Text, Opacity = 0.55, FontSize = 13, Margin = new Thickness(10, 24, 10, 0), TextAlignment = TextAlignment.Center,
             });
             return;
@@ -528,8 +528,8 @@ public sealed class TerminalWindow : Window
     private static string DayLabel(DateTime t)
     {
         var d = t.Date;
-        if (d == DateTime.Today) return "Today";
-        if (d == DateTime.Today.AddDays(-1)) return "Yesterday";
+        if (d == DateTime.Today) return "今天";
+        if (d == DateTime.Today.AddDays(-1)) return "昨天";
         return t.ToString("dddd, MMM d");
     }
 

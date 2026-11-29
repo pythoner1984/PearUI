@@ -17,13 +17,13 @@ public sealed class VolumePopup : BarPopup
     public VolumePopup() : base(320)
     {
         FallbackCornerRadius = 14;
-        var title = new TextBlock { Text = "Sound", FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 0, 0, 10) };
+        var title = new TextBlock { Text = "系统声音", FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 0, 0, 10) };
 
         _muteGlyph.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Icons");
         var mute = new Border
         {
             Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Margin = new Thickness(10, 0, 0, 0),
-            Cursor = Cursors.Hand, Child = _muteGlyph, ToolTip = "Mute",
+            Cursor = Cursors.Hand, Child = _muteGlyph, ToolTip = "静音",
         };
         mute.SetResourceReference(Border.BackgroundProperty, "Brush.Track");
         mute.MouseLeftButtonUp += (_, _) => { AudioVolume.SetMute(!AudioVolume.GetMute()); Refresh(); };
@@ -56,10 +56,10 @@ public sealed class VolumePopup : BarPopup
     {
         _apps.Children.Clear();
         var sessions = AppAudio.GetSessions();
-        _apps.Children.Add(new TextBlock { Text = "Apps", FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 16, 0, 8) });
+        _apps.Children.Add(new TextBlock { Text = "各应用独立音量", FontWeight = FontWeights.SemiBold, FontSize = 13, Margin = new Thickness(0, 16, 0, 8) });
         if (sessions.Count == 0)
         {
-            _apps.Children.Add(new TextBlock { Text = "No apps are playing sound", Opacity = 0.5, FontSize = 12 });
+            _apps.Children.Add(new TextBlock { Text = "当前无正在播放声音的应用", Opacity = 0.5, FontSize = 12 });
             return;
         }
         foreach (var s in sessions)

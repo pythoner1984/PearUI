@@ -105,8 +105,8 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
                 await SyncBrightnessAsync(first: true);
             }
 
-            WifiName.Text = net.Connected ? (net.IsWifi ? net.Name ?? "Connected" : "Ethernet: " + (net.Name ?? "Connected"))
-                : WifiToggle.IsChecked == true ? "Not connected" : "Off";
+            WifiName.Text = net.Connected ? (net.IsWifi ? net.Name ?? "已连接" : "以太网: " + (net.Name ?? "已连接"))
+                : WifiToggle.IsChecked == true ? "未连接" : "已关闭";
 
             bool stage = StageManager.StageManager.Instance.Enabled;
             StageToggle.IsChecked = stage;
@@ -118,7 +118,7 @@ public partial class ControlCenterWindow : Shell.OverlayWindow
 
             var media = await SystemStatus.GetMediaDetailAsync();
             bool hasMedia = media != null && !string.IsNullOrWhiteSpace(media.Title);
-            MediaTitle.Text = hasMedia ? media.Title : "Not Playing";
+            MediaTitle.Text = hasMedia ? media.Title : "未在播放";
             MediaArtist.Text = hasMedia ? media.Artist : "";
             MediaArt.ImageSource = hasMedia ? media.Art : null;
             PlayGlyph.Text = hasMedia && media.Playing ? "" : "";

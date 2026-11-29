@@ -412,7 +412,7 @@ public partial class App : Application
             var release = await Updater.CheckAsync();
             s.LastUpdateCheck = DateTime.UtcNow;
             SettingsStore.Save(raiseEvent: false);
-            if (release == null) return $"PearUI is up to date ({Updater.Current.ToString(3)}).";
+            if (release == null) return $"PearUI 已是最新版本 ({Updater.Current.ToString(3)})。";
 
             if (!manual)
             {
@@ -421,7 +421,7 @@ public partial class App : Application
             }
             _promptedVersion = release.Tag;
             Settings.UpdateWindow.ShowFor(release);
-            return $"PearUI {release.Version.ToString(3)} is available.";
+            return $"发现新版本 PearUI {release.Version.ToString(3)} 可供更新。";
         }
         catch
         {

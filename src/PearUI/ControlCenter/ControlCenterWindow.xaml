@@ -122,7 +122,7 @@
 
                 <ToggleButton x:Name="WifiToggle" Style="{StaticResource PillTile}" Tag="&#xE701;" Click="Wifi_Click"
                               MouseRightButtonUp="Wifi_RightClick"
-                              ToolTip="Click to turn Wi‑Fi on or off · right-click to choose a network">
+                              ToolTip="点击开关无线局域网 · 右键单击选择网络">
                     <StackPanel>
                         <TextBlock Text="Wi‑Fi" Style="{StaticResource TileTitle}"/>
                         <TextBlock x:Name="WifiName" Text="…" Style="{StaticResource TileSub}"/>
@@ -132,9 +132,9 @@
                 <UniformGrid Grid.Row="1" Columns="2">
                     <ToggleButton x:Name="BluetoothToggle" Style="{StaticResource CircleTile}" Tag="&#xE702;" Click="Bluetooth_Click"
                                   MouseRightButtonUp="Bluetooth_RightClick" HorizontalAlignment="Center"
-                                  ToolTip="Bluetooth · right-click to choose a device"/>
+                                  ToolTip="蓝牙 · 右键单击选择设备"/>
                     <ToggleButton x:Name="DarkToggle" Style="{StaticResource CircleTile}" Tag="&#xE790;" HorizontalAlignment="Center"
-                                  Click="Dark_Click" ToolTip="Dark Mode"/>
+                                  Click="Dark_Click" ToolTip="深色模式"/>
                 </UniformGrid>
 
                 <!-- Now playing -->
@@ -156,7 +156,7 @@
                             </Grid>
                         </Border>
                         <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="0,6,0,0">
-                            <TextBlock x:Name="MediaTitle" Text="Not Playing" Style="{StaticResource TileTitle}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="MediaTitle" Text="未在播放" Style="{StaticResource TileTitle}" TextTrimming="CharacterEllipsis"/>
                             <TextBlock x:Name="MediaArtist" Style="{StaticResource TileSub}"/>
                         </StackPanel>
                         <Grid Grid.Row="2">
@@ -177,13 +177,13 @@
                 </Border>
 
                 <ToggleButton x:Name="FocusToggle" Grid.Row="2" Style="{StaticResource PillTile}" Tag="&#xE708;" Click="Focus_Click"
-                              ToolTip="Do Not Disturb">
-                    <TextBlock Text="Focus" Style="{StaticResource TileTitle}"/>
+                              ToolTip="勿扰模式 / 专注助手">
+                    <TextBlock Text="专注" Style="{StaticResource TileTitle}"/>
                 </ToggleButton>
 
                 <UniformGrid Grid.Row="2" Grid.Column="1" Columns="2">
                     <ToggleButton x:Name="StageToggle" Style="{StaticResource CircleTile}" Click="Stage_Click"
-                                  HorizontalAlignment="Center" ToolTip="Stage Manager">
+                                  HorizontalAlignment="Center" ToolTip="台前调度">
                         <!-- Stage Manager symbol: the active window plus a column of recent-window dots -->
                         <Canvas Width="26" Height="20">
                             <Rectangle Canvas.Left="9" Canvas.Top="1" Width="16" Height="18" RadiusX="3.5" RadiusY="3.5"
@@ -197,14 +197,14 @@
                         </Canvas>
                     </ToggleButton>
                     <ToggleButton x:Name="CastToggle" Style="{StaticResource CircleTile}" Tag="&#xEC15;" Click="Cast_Click"
-                                  HorizontalAlignment="Center" ToolTip="Screen Mirroring"/>
+                                  HorizontalAlignment="Center" ToolTip="屏幕镜像 / 投影"/>
                 </UniformGrid>
             </Grid>
 
             <!-- ============ Display ============ -->
             <Border x:Name="DisplayTile" Style="{StaticResource Tile}" CornerRadius="22">
                 <StackPanel>
-                    <TextBlock Text="Display" Style="{StaticResource TileTitle}" Margin="4,0,0,8"/>
+                    <TextBlock Text="显示器亮度" Style="{StaticResource TileTitle}" Margin="4,0,0,8"/>
                     <shell:PillSlider x:Name="BrightnessSlider" Glyph="&#xE706;" UserChanged="Brightness_Changed"/>
                 </StackPanel>
             </Border>
@@ -212,7 +212,7 @@
             <!-- ============ Sound ============ -->
             <Border Style="{StaticResource Tile}" CornerRadius="22">
                 <StackPanel>
-                    <TextBlock Text="Sound" Style="{StaticResource TileTitle}" Margin="4,0,0,8"/>
+                    <TextBlock Text="声音音量" Style="{StaticResource TileTitle}" Margin="4,0,0,8"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -220,7 +220,7 @@
                         </Grid.ColumnDefinitions>
                         <shell:PillSlider x:Name="VolumeSlider" Glyph="&#xE995;" UserChanged="Volume_Changed" VerticalAlignment="Center"/>
                         <Button Grid.Column="1" Style="{StaticResource RoundButton}" Margin="8,0,0,0" Width="28" Height="28"
-                                Click="Mute_Click" ToolTip="Mute">
+                                Click="Mute_Click" ToolTip="静音">
                             <TextBlock x:Name="MuteGlyph" Style="{StaticResource Icon}" Text="&#xE767;" FontSize="12"/>
                         </Button>
                     </Grid>
@@ -229,16 +229,16 @@
 
             <!-- ============ Shortcuts ============ -->
             <UniformGrid Columns="4">
-                <Button Style="{StaticResource CircleButton}" Click="Calc_Click" ToolTip="Calculator" HorizontalAlignment="Center">
+                <Button Style="{StaticResource CircleButton}" Click="Calc_Click" ToolTip="计算器" HorizontalAlignment="Center">
                     <TextBlock Style="{StaticResource Icon}" Text="&#xE8EF;" FontSize="19"/>
                 </Button>
-                <Button Style="{StaticResource CircleButton}" Click="Clock_Click" ToolTip="Clock" HorizontalAlignment="Center">
+                <Button Style="{StaticResource CircleButton}" Click="Clock_Click" ToolTip="时钟 / 闹钟" HorizontalAlignment="Center">
                     <TextBlock Style="{StaticResource Icon}" Text="&#xE916;" FontSize="19"/>
                 </Button>
-                <Button Style="{StaticResource CircleButton}" Click="Snip_Click" ToolTip="Screenshot" HorizontalAlignment="Center">
+                <Button Style="{StaticResource CircleButton}" Click="Snip_Click" ToolTip="屏幕截图" HorizontalAlignment="Center">
                     <TextBlock Style="{StaticResource Icon}" Text="&#xE722;" FontSize="19"/>
                 </Button>
-                <Button Style="{StaticResource CircleButton}" Click="Settings_Click" ToolTip="Windows Settings" HorizontalAlignment="Center">
+                <Button Style="{StaticResource CircleButton}" Click="Settings_Click" ToolTip="Windows 设置" HorizontalAlignment="Center">
                     <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" FontSize="19"/>
                 </Button>
             </UniformGrid>

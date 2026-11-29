@@ -93,16 +93,16 @@
                             </Setter>
                         </Style>
                     </ListBox.ItemContainerStyle>
-                    <ListBoxItem Tag="General"><TextBlock Text="General" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="MenuBar"><TextBlock Text="Menu Bar" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Dock"><TextBlock Text="Dock" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Desktop"><TextBlock Text="Desktop &amp; Stage" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Wallpaper"><TextBlock Text="Wallpaper" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Launcher"><TextBlock Text="Search" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Shortcuts"><TextBlock Text="Shortcuts" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Performance"><TextBlock Text="Performance" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="Support"><TextBlock Text="Support" FontSize="12.5"/></ListBoxItem>
-                <ListBoxItem Tag="About"><TextBlock Text="About" FontSize="12.5"/></ListBoxItem>
+                    <ListBoxItem Tag="General"><TextBlock Text="通用" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="MenuBar"><TextBlock Text="菜单栏" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Dock"><TextBlock Text="程序坞" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Desktop"><TextBlock Text="桌面与调度" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Wallpaper"><TextBlock Text="壁纸图库" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Launcher"><TextBlock Text="全局搜索" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Shortcuts"><TextBlock Text="快捷键" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Performance"><TextBlock Text="性能与优化" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="Support"><TextBlock Text="支持与赞助" FontSize="12.5"/></ListBoxItem>
+                <ListBoxItem Tag="About"><TextBlock Text="关于" FontSize="12.5"/></ListBoxItem>
                 </ListBox>
             </Border>
             <StackPanel x:Name="CaptionButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"/>
@@ -113,65 +113,65 @@
             <Grid HorizontalAlignment="Stretch">
                 <!-- ================= General ================= -->
                 <StackPanel x:Name="PageGeneral">
-                    <TextBlock Text="General" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="通用设置" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="StartWithWindows" Content="Start PearUI when you sign in"/>
+                            <CheckBox x:Name="StartWithWindows" Content="登录 Windows 时自动启动 PearUI"/>
                             <Separator/>
-                            <CheckBox x:Name="ReplaceStartMenu" Content="Windows key opens All Apps instead of the Start menu"/>
-                            <TextBlock Style="{StaticResource Hint}" Text="Win+S opens PearUI search and Win+T opens the Terminal."/>
+                            <CheckBox x:Name="ReplaceStartMenu" Content="按 Windows 键打开全部应用启动台 (而非开始菜单)"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="Win+S 打开 PearUI 全局搜索，Win+T 打开极速终端。"/>
                             <Separator/>
-                            <CheckBox x:Name="MacContextMenuBox" Content="Mac style right-click menu in File Explorer and on the desktop"/>
-                            <TextBlock Style="{StaticResource Hint}" Text="Right-click a file, folder or empty space for a simpler menu: Open, Quick Look, Move to Trash, Get Info, New Folder and more. Choose Show More Options, or hold Shift while right-clicking, for the full Windows menu with every app's extra items."/>
+                            <CheckBox x:Name="MacContextMenuBox" Content="在文件资源管理器和桌面上启用 Mac 风格精简右键菜单"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="右键单击文件、文件夹或空白处显示 Mac 风格精致菜单：打开、快速预览、移到废纸篓、显示简介、新建文件夹等。选择“显示更多选项”或按住 Shift 右键单击，可调出包含所有三方软件项的 Windows 完整传统菜单。"/>
                             <Separator/>
-                            <CheckBox x:Name="QuickLookBox" Content="Quick Look: press Space on a file to preview it"/>
-                            <TextBlock Style="{StaticResource Hint}" Text="Select a file in File Explorer or on the desktop and press Space to preview images, text and code, videos, folders and more without opening them. Press Space or Esc to close."/>
+                            <CheckBox x:Name="QuickLookBox" Content="快速预览 (Quick Look)：在文件上按空格键即时预览"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="在文件资源管理器或桌面上选中文件后按空格键，无需启动关联软件即可快速预览图片、文本、代码、视频、文件夹及 PDF。再次按空格或 Esc 即可关闭。"/>
                             <Separator/>
-                            <CheckBox x:Name="ShakeToFindCursor" Content="Shake the mouse to find the pointer"/>
-                            <TextBlock Style="{StaticResource Hint}" Text="Wiggle the mouse back and forth quickly and the pointer grows so it is easy to spot."/>
+                            <CheckBox x:Name="ShakeToFindCursor" Content="晃动鼠标放大指针以快速定位光标"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="快速来回晃动鼠标，鼠标指针会自动放大以便在屏幕上迅速定位。"/>
                             <Separator/>
-                            <CheckBox x:Name="HideTaskbar" Content="Hide the Windows taskbar while PearUI is running"/>
-                            <TextBlock Style="{StaticResource Hint}" Text="The taskbar comes back automatically when you quit PearUI. The Start menu still opens with the Windows key."/>
+                            <CheckBox x:Name="HideTaskbar" Content="运行 PearUI 时隐藏 Windows 原生任务栏"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="退出 PearUI 时 Windows 任务栏会自动恢复显示。按 Windows 键依然可以唤出开始菜单。"/>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="APPEARANCE" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="外观模式与色彩" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Appearance" VerticalAlignment="Center"/>
+                                <TextBlock Text="外观主题" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="ThemeBox" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource MacCombo}">
-                                    <ComboBoxItem Content="System"/>
-                                    <ComboBoxItem Content="Light"/>
-                                    <ComboBoxItem Content="Dark"/>
+                                    <ComboBoxItem Content="跟随系统"/>
+                                    <ComboBoxItem Content="浅色模式"/>
+                                    <ComboBoxItem Content="深色模式"/>
                                 </ComboBox>
                             </Grid>
                             <Separator/>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Accent color" VerticalAlignment="Center"/>
+                                <TextBlock Text="系统强调色" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="AccentBox" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource MacCombo}"/>
                             </Grid>
                             <Separator/>
-                            <CheckBox x:Name="UseBlur" Content="Translucent, blurred backgrounds"/>
+                            <CheckBox x:Name="UseBlur" Content="启用半透明与毛玻璃模糊背景特效 (Mica / 亚克力)"/>
                             <Separator/>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Terminal opacity" VerticalAlignment="Center"/>
+                                <TextBlock Text="终端不透明度" VerticalAlignment="Center"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="Transparent" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="半透明" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <Slider x:Name="TerminalOpacity" Style="{StaticResource PlainSlider}" Minimum="30" Maximum="100" TickFrequency="1"/>
-                                    <TextBlock Text="Solid" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Text="完全不透明" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </StackPanel>
                             </Grid>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Terminal shell" VerticalAlignment="Center"/>
+                                <TextBlock Text="终端默认 Shell" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="TerminalShellBox" MinWidth="220" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource MacCombo}"/>
                             </Grid>
                             <TextBlock Style="{StaticResource Hint}"
-                                       Text="The shell PearUI Terminal starts with. If you type the name of another shell in the terminal (bash, zsh, fish, pwsh…), it is remembered here for next time."/>
+                                       Text="PearUI 极速终端默认启动的命令行 Shell。如果在终端中输入其他 Shell 命令 (bash、zsh、fish、pwsh 等)，系统会自动记忆供下次使用。"/>
                             <StackPanel x:Name="TransparencyWarning" Visibility="Collapsed" Margin="0,0,0,10">
                                 <TextBlock Style="{StaticResource Hint}"
-                                           Text="Windows &quot;Transparency effects&quot; is off (Battery saver can also turn it off), so blur can't be shown. PearUI uses transparent backgrounds instead."/>
-                                <Button Content="Turn on Transparency effects" Style="{StaticResource AccentButton}" HorizontalAlignment="Left"
+                                           Text="Windows 系统的“透明效果”当前已关闭 (节电模式也可能自动将其关闭)，因此无法展示毛玻璃模糊。PearUI 将改用透明背景替代。"/>
+                                <Button Content="开启 Windows 透明效果" Style="{StaticResource AccentButton}" HorizontalAlignment="Left"
                                         Click="EnableTransparency_Click"/>
                             </StackPanel>
                         </StackPanel>
@@ -180,22 +180,22 @@
 
                 <!-- ================= Desktop & Stage Manager ================= -->
                 <StackPanel x:Name="PageDesktop" Visibility="Collapsed">
-                    <TextBlock Text="Desktop &amp; Stage Manager" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="桌面与台前调度" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="StageManagerEnabled" Content="Stage Manager"/>
+                            <CheckBox x:Name="StageManagerEnabled" Content="启用台前调度 (Stage Manager)"/>
                             <TextBlock Style="{StaticResource Hint}"
-                                       Text="Keeps the app you're using in the center. Other recent apps are tucked into a strip of live thumbnails on the left; click one to switch. Primary display only."/>
+                                       Text="将您当前使用的应用保持在屏幕中央，其他最近打开的应用将整齐收拢在屏幕左侧的实时缩略图栏中，点击即可切换 (仅限主显示器)。"/>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="ALL APPS" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="全部应用启动台 (Launchpad)" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="DockShowAllApps" Content="Show All Apps in the Dock"/>
+                            <CheckBox x:Name="DockShowAllApps" Content="在程序坞 (Dock) 中显示启动台图标"/>
                             <Separator/>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Keyboard shortcut" VerticalAlignment="Center"/>
+                                <TextBlock Text="呼出快捷键" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="AllAppsHotkeyBox" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource MacCombo}">
                                     <ComboBoxItem Content="Alt+F1"/>
                                     <ComboBoxItem Content="Ctrl+Alt+A"/>
@@ -206,11 +206,11 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="HOT CORNERS" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="触发角 (屏幕边缘热区)" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,10,0,8"
-                                       Text="Push the pointer into a corner of the screen to trigger an action. Mission Control shows all open windows."/>
+                                       Text="将鼠标指针推入屏幕的四个角落即可触发相应操作。例如“调度中心 / 任务视图”可平铺展示所有已打开的窗口。"/>
                             <Grid Margin="0,0,0,10">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -231,11 +231,11 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="FILE EXPLORER" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="文件资源管理器优化" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8" TextWrapping="Wrap"
-                                       Text="Make File Explorer feel more like Finder. Each option can be switched back off. New File Explorer windows pick the change up, so close and reopen any that are open."/>
+                                       Text="让 Windows 文件资源管理器拥有更贴近 Mac Finder 的精致体验。各项修改均可随时关闭。新打开的资源管理器窗口将自动生效 (如已打开，请关闭后重新打开)。"/>
                             <StackPanel x:Name="ExplorerTweaksList"/>
                         </StackPanel>
                     </Border>
@@ -243,77 +243,77 @@
 
                 <!-- ================= Menu bar ================= -->
                 <StackPanel x:Name="PageWallpaper" Visibility="Collapsed">
-                    <TextBlock Text="Wallpaper" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="壁纸图库" Style="{StaticResource SectionTitle}"/>
                     <Border x:Name="WallpaperHost"/>
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="Default wallpapers of macOS, Windows (XP to 11) and Linux (Ubuntu, Fedora, Pop!_OS, elementary OS, KDE Plasma), fetched from public collections on GitHub when you open this page. Previews are saved on this PC; the full image downloads only when you pick it."/>
+                               Text="收集了 macOS、Windows (XP 至 11) 以及 Linux (Ubuntu、Fedora、Pop!_OS、elementary OS、KDE Plasma) 的经典默认壁纸。打开此页面时自动从 GitHub 图库获取预览缩略图，完整高清壁纸仅在您挑选应用时才会下载。"/>
                 </StackPanel>
 
                 <StackPanel x:Name="PageMenuBar" Visibility="Collapsed">
-                    <TextBlock Text="Menu Bar" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="顶部菜单栏 (Menu Bar)" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="MenuBarEnabled" Content="Show the menu bar"/>
+                            <CheckBox x:Name="MenuBarEnabled" Content="显示顶部菜单栏"/>
                             <Separator/>
-                            <CheckBox x:Name="MenuBarAllDisplays" Content="Show on all displays"/>
+                            <CheckBox x:Name="MenuBarAllDisplays" Content="在所有显示器上均显示菜单栏"/>
                             <Separator/>
-                            <CheckBox x:Name="MenuBarAutoHide" Content="Automatically hide and show the menu bar"/>
-                            <TextBlock Style="{StaticResource Hint}" Text="Move the pointer to the very top of the screen to bring it back."/>
+                            <CheckBox x:Name="MenuBarAutoHide" Content="自动隐藏和显示菜单栏"/>
+                            <TextBlock Style="{StaticResource Hint}" Text="将鼠标指针移动到屏幕最顶端即可自动唤出菜单栏。"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="CLOCK" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="时钟显示设置" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="ClockShowDate" Content="Show the date"/>
+                            <CheckBox x:Name="ClockShowDate" Content="显示日期"/>
                             <Separator/>
-                            <CheckBox x:Name="ClockShowSeconds" Content="Show seconds"/>
+                            <CheckBox x:Name="ClockShowSeconds" Content="显示秒数"/>
                             <Separator/>
-                            <CheckBox x:Name="Clock24Hour" Content="Use a 24 hour clock"/>
+                            <CheckBox x:Name="Clock24Hour" Content="使用 24 小时制"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="STATUS ITEMS" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="状态栏图标组件" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="ShowBatteryPercent" Content="Show battery percentage"/>
+                            <CheckBox x:Name="ShowBatteryPercent" Content="显示电池电量百分比"/>
                             <Separator/>
-                            <CheckBox x:Name="ClipboardHistoryBox" Content="Clipboard history (text only, kept until you clear it)"/>
+                            <CheckBox x:Name="ClipboardHistoryBox" Content="剪贴板历史记录 (记录纯文本，保留至您手动清空)"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- ================= Dock ================= -->
                 <StackPanel x:Name="PageDock" Visibility="Collapsed">
-                    <TextBlock Text="Dock" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="程序坞 (Dock)" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="DockEnabled" Content="Show the Dock"/>
+                            <CheckBox x:Name="DockEnabled" Content="显示程序坞"/>
                             <Separator/>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Size" VerticalAlignment="Center"/>
+                                <TextBlock Text="图标大小" VerticalAlignment="Center"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="Small" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="较小" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <Slider x:Name="DockIconSize" Style="{StaticResource PlainSlider}" Minimum="32" Maximum="96" TickFrequency="2"/>
-                                    <TextBlock Text="Large" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Text="较大" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </StackPanel>
                             </Grid>
                             <Separator/>
-                            <CheckBox x:Name="DockMagnification" Content="Magnification"/>
+                            <CheckBox x:Name="DockMagnification" Content="鼠标悬停放大特效 (Magnification)"/>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Magnified size" VerticalAlignment="Center" Opacity="0.85"/>
+                                <TextBlock Text="最大放大尺寸" VerticalAlignment="Center" Opacity="0.85"/>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="Min" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="小" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                     <Slider x:Name="DockMagnifiedSize" Style="{StaticResource PlainSlider}" Minimum="40" Maximum="140" TickFrequency="2"/>
-                                    <TextBlock Text="Max" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Text="大" FontSize="11" Opacity="0.6" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </StackPanel>
                             </Grid>
                             <Separator/>
-                            <CheckBox x:Name="DockAutoHide" Content="Automatically hide and show the Dock"/>
+                            <CheckBox x:Name="DockAutoHide" Content="自动隐藏和显示程序坞"/>
                             <Separator/>
-                            <CheckBox x:Name="DockShowRunningApps" Content="Show running apps that aren't in the Dock"/>
+                            <CheckBox x:Name="DockShowRunningApps" Content="在程序坞中显示未固定的正在运行应用"/>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="APPS IN THE DOCK" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="程序坞已固定应用" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}" Padding="8">
                         <StackPanel>
                             <ListBox x:Name="PinnedList" Height="210" Background="Transparent" BorderThickness="0"
@@ -328,11 +328,11 @@
                                 </ListBox.ItemTemplate>
                             </ListBox>
                             <WrapPanel Margin="0,8,0,0">
-                                <Button Content="Move Up" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinUp_Click"/>
-                                <Button Content="Move Down" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinDown_Click"/>
-                                <Button Content="Remove" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinRemove_Click"/>
-                                <Button Content="Add Program File…" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinBrowse_Click"/>
-                                <Button Content="Reset" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinReset_Click"/>
+                                <Button Content="上移" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinUp_Click"/>
+                                <Button Content="下移" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinDown_Click"/>
+                                <Button Content="从程序坞移除" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinRemove_Click"/>
+                                <Button Content="添加可执行程序文件…" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinBrowse_Click"/>
+                                <Button Content="恢复默认列表" Style="{StaticResource FlatButton}" Margin="0,0,6,6" Click="PinReset_Click"/>
                             </WrapPanel>
                             <Grid Margin="0,4,0,0">
                                 <Grid.ColumnDefinitions>
@@ -340,52 +340,52 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <ComboBox x:Name="AllApps" IsEditable="True" IsTextSearchEnabled="True" DisplayMemberPath="Name"
-                                          Text="Choose an installed app…" Padding="6,4"/>
-                                <Button Grid.Column="1" Content="Add to Dock" Style="{StaticResource AccentButton}" Margin="6,0,0,0" Click="PinAdd_Click"/>
+                                          Text="从已安装应用中选择…" Padding="6,4"/>
+                                <Button Grid.Column="1" Content="添加到程序坞" Style="{StaticResource AccentButton}" Margin="6,0,0,0" Click="PinAdd_Click"/>
                             </Grid>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="APP ICONS" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="应用图标风格" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Icon style" VerticalAlignment="Center"/>
+                                <TextBlock Text="全局图标样式" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="IconStyleBox" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource MacCombo}">
-                                    <ComboBoxItem Tag="Original" Content="Original"/>
-                                    <ComboBoxItem Tag="BigSur" Content="Big Sur (rounded tiles)"/>
-                                    <ComboBoxItem Tag="WhiteSur" Content="WhiteSur (Big Sur tile if no match)"/>
+                                    <ComboBoxItem Tag="Original" Content="原始应用图标"/>
+                                    <ComboBoxItem Tag="BigSur" Content="Big Sur 风格 (圆角矩形质感底板)"/>
+                                    <ComboBoxItem Tag="WhiteSur" Content="WhiteSur 主题图标 (无匹配则使用圆角底板)"/>
                                 </ComboBox>
                             </Grid>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,6" TextWrapping="Wrap"
-                                       Text="Big Sur puts each app icon on a soft rounded tile. WhiteSur uses the free, open-source WhiteSur icon theme for apps that have a match; the others get a Big Sur tile. To change one app, right-click it in All Apps and choose Icon."/>
+                                       Text="Big Sur 会将每个应用图标放置在柔和质感的圆角矩形底板中；WhiteSur 采用开源拟物化图标库替换匹配的软件图标，其余软件使用圆角底板。如需针对单个应用自定义，可在“全部应用启动台”中右键该应用并选择“图标样式”。"/>
                             <TextBlock x:Name="IconStyleStatus" Style="{StaticResource Hint}" Margin="0,0,0,6" TextWrapping="Wrap"/>
                             <Separator/>
-                            <CheckBox x:Name="MacIconsEnabledBox" Content="Pick real macOS icons by hand (macOSicons.com)"/>
+                            <CheckBox x:Name="MacIconsEnabledBox" Content="在线搜索并挑选真实 macOS 官方风格图标 (macOSicons.com)"/>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,8" TextWrapping="Wrap"
-                                       Text="Get a free API key at macosicons.com (50 searches a month) and paste it here. Then right-click an app in All Apps, choose Icon, then macOS Icon…. A picked icon always wins over the style above. Only icons you pick are saved, on this PC. Icons belong to their artists and are for personal use."/>
+                                       Text="在 macosicons.com 获取免费 API 密钥 (每月可免费搜索 50 次) 并粘贴在此处。随后在启动台中右键点击应用，选择 图标样式 → macOS 官方风格图标…。选取的图标优先级最高，仅保存在本机供个人非商业使用。"/>
                             <Grid Style="{StaticResource Row}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <PasswordBox x:Name="MacIconsKeyBox" Padding="6,5" VerticalAlignment="Center"/>
-                                <Button Grid.Column="1" Content="Get a Key" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Click="MacIconsKey_Click"/>
+                                <Button Grid.Column="1" Content="获取免费 API 密钥" Style="{StaticResource FlatButton}" Margin="8,0,0,0" Click="MacIconsKey_Click"/>
                             </Grid>
                             <Separator/>
-                            <Button Content="Reset All Icons to the Apps' Own" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Click="MacIconsReset_Click"/>
+                            <Button Content="将所有图标重置为应用原生原始图标" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Click="MacIconsReset_Click"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- ================= Launcher ================= -->
                 <StackPanel x:Name="PageLauncher" Visibility="Collapsed">
-                    <TextBlock Text="Search" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="全局搜索 (Spotlight / Launcher)" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="LauncherEnabled" Content="Enable the search launcher"/>
+                            <CheckBox x:Name="LauncherEnabled" Content="启用全局搜索启动台"/>
                             <Separator/>
                             <Grid Style="{StaticResource Row}">
-                                <TextBlock Text="Keyboard shortcut" VerticalAlignment="Center"/>
+                                <TextBlock Text="呼出快捷键" VerticalAlignment="Center"/>
                                 <ComboBox x:Name="HotkeyBox" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource MacCombo}">
                                     <ComboBoxItem Content="Alt+Space"/>
                                     <ComboBoxItem Content="Ctrl+Space"/>
@@ -395,85 +395,85 @@
                                 </ComboBox>
                             </Grid>
                             <Separator/>
-                            <CheckBox x:Name="LauncherSearchFiles" Content="Include files from your user folder (Windows Search index)"/>
+                            <CheckBox x:Name="LauncherSearchFiles" Content="在搜索结果中包含用户主目录文件 (通过 Windows Search 索引)"/>
                         </StackPanel>
                     </Border>
                     <TextBlock Style="{StaticResource Hint}" Margin="4,10,0,0"
-                               Text="Search apps, settings pages, files and commands. Type math like 12*(3+4) for instant answers. Ctrl+Enter shows a result in File Explorer."/>
+                               Text="全局快速搜索应用程序、Windows 设置项、本机文件和快捷命令。支持即时数学算式计算 (如 12*(3+4))。按 Ctrl+Enter 可在文件资源管理器中定位文件所在位置。"/>
                     <TextBlock x:Name="HotkeyError" Style="{StaticResource Hint}" Foreground="#E0443A" Visibility="Collapsed" Margin="4,6,0,0"
-                               Text="That shortcut is already used by another app. Pick a different one."/>
+                               Text="该快捷键已被系统或其他应用占用，请选择其他组合。"/>
                 </StackPanel>
 
                 <!-- ================= Shortcuts ================= -->
                 <StackPanel x:Name="PageShortcuts" Visibility="Collapsed">
-                    <TextBlock Text="Shortcuts" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="快捷键绑定" Style="{StaticResource SectionTitle}"/>
                     <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10"
-                               Text="Make your own keyboard shortcuts, like key bindings on Linux: open apps, tile windows, run commands, control volume and more. They work everywhere, even with the Windows key (for example Win+Alt+Left). They stay quiet in full screen apps."/>
+                               Text="像在 Linux 下一样自由定制全局快捷键：启动应用、平铺贴靠窗口、执行命令、调节系统音量等。支持包含 Windows 徽标键的组合 (如 Win+Alt+Left)。全屏应用 (如游戏、视频) 运行时会自动避让。"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
-                            <CheckBox x:Name="VirtualDesktopShortcuts" Content="Win+1 … Win+0 switch desktops, Win+Shift+1 … 0 move the window"/>
+                            <CheckBox x:Name="VirtualDesktopShortcuts" Content="Win+1 … Win+0 快速切换虚拟桌面，Win+Shift+1 … 0 移动窗口至指定桌面"/>
                             <TextBlock Style="{StaticResource Hint}"
-                                       Text="Like workspaces in Hyprland, on Windows' virtual desktops: Win+3 jumps to desktop 3, Win+Shift+3 moves the window in front to desktop 3 and goes there. A desktop that does not exist yet is created. Moving windows needs Windows 11 24H2 or newer."/>
+                                       Text="在 Windows 虚拟桌面间实现类似 Hyprland 工作区的极速操作：Win+3 直接跳转到桌面 3，Win+Shift+3 将当前前台窗口送往桌面 3 并随之跳转 (若目标桌面尚不存在将自动创建；移动窗口需要 Windows 11 24H2 或更高版本)。"/>
                             <Separator/>
-                            <CheckBox x:Name="WindowNumberShortcuts" Content="Alt+1 … Alt+0 switch to numbered windows"/>
+                            <CheckBox x:Name="WindowNumberShortcuts" Content="Alt+1 … Alt+0 按数字编号切换窗口"/>
                             <TextBlock Style="{StaticResource Hint}"
-                                       Text="The windows of the current desktop are numbered in Dock order, left to right (pinned apps first, then the other running apps; an app with several windows counts each one). Alt+1 jumps to window 1 … Alt+9 to window 9, Alt+0 to window 10. A number with no window does nothing."/>
+                                       Text="当前桌面中的窗口按程序坞从左到右的顺序自动编号 (先固定应用，再其余运行中应用)。Alt+1 切换到第 1 个窗口，依此类推。未对应窗口的编号不执行任何操作。"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="TERMINAL COMMANDS" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="内置终端快捷命令别名" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,8"
-                                       Text="Available in PearUI Terminal (Win+T), in any shell. Type wg on its own to see this list there. Anything else after wg is passed straight to winget."/>
+                                       Text="在 PearUI 终端 (Win+T) 的任意 Shell 中均可直接使用。单独输入 wg 即可在终端中打印帮助列表。wg 后的所有参数均直接传递给 Windows Package Manager (winget)。"/>
                             <StackPanel x:Name="TerminalCommandsList"/>
                         </StackPanel>
                     </Border>
-                    <TextBlock Text="YOUR SHORTCUTS" Style="{StaticResource GroupLabel}"/>
+                    <TextBlock Text="自定义快捷键列表" Style="{StaticResource GroupLabel}"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel x:Name="ShortcutsList"/>
                     </Border>
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                        <Button Content="Add Shortcut…" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="AddShortcut_Click"/>
-                        <Button Content="Reset to Defaults" Style="{StaticResource FlatButton}" Click="ResetShortcuts_Click"/>
+                        <Button Content="添加快捷键…" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="AddShortcut_Click"/>
+                        <Button Content="恢复默认快捷键" Style="{StaticResource FlatButton}" Click="ResetShortcuts_Click"/>
                     </StackPanel>
 
-                    <TextBlock Text="Terminal shortcuts" Style="{StaticResource SectionTitle}" Margin="0,26,0,6"/>
+                    <TextBlock Text="终端内部快捷键" Style="{StaticResource SectionTitle}" Margin="0,26,0,6"/>
                     <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10"
-                               Text="The keys used inside PearUI Terminal. They work when the terminal is in front. To change how the terminal is opened and hidden (Win+T), edit the &quot;Show or hide Terminal&quot; shortcut above."/>
+                               Text="在 PearUI 终端处于前台焦点时生效的键盘快捷键。如需更改用于呼出/隐藏终端的全局热键 (Win+T)，请在上方的“自定义快捷键列表”中编辑“显示/隐藏 PearUI 终端”。"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel x:Name="TerminalKeysList"/>
                     </Border>
-                    <Button Content="Reset Terminal Shortcuts" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="ResetTerminalKeys_Click"/>
+                    <Button Content="恢复默认终端快捷键" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="ResetTerminalKeys_Click"/>
                 </StackPanel>
 
                 <!-- ================= Performance ================= -->
                 <StackPanel x:Name="PagePerformance" Visibility="Collapsed">
-                    <TextBlock Text="Performance" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="性能与系统优化" Style="{StaticResource SectionTitle}"/>
                     <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10"
-                               Text="Optional Windows background services you can turn off to free memory and CPU. Tick a service and press Apply. Windows asks for administrator permission once. Untick and Apply to turn a service back on."/>
+                               Text="可选择关闭一些非必要的 Windows 后台服务以释放内存与 CPU 资源。勾选想要禁用的服务并点击“应用更改” (系统将提示一次管理员权限 UAC 授权)。取消勾选并应用即可随时重新开启对应服务。"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel x:Name="ServicesList"/>
                     </Border>
-                    <TextBlock Text="Windows debloat" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
+                    <TextBlock Text="Windows 系统精简调优 (Debloat)" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
                     <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10"
-                               Text="Privacy and bloat tweaks. Each one can be switched back off. Nothing here is applied until you tick it and press Apply; some need a restart or sign-out to take full effect."/>
+                               Text="针对隐私跟踪、遥测与臃肿预装组件的深度优化项。每一项调优均可完全逆转恢复。仅在勾选并点击“应用更改”后才会写入系统；部分优化项可能需要注销或重启后完全生效。"/>
                     <Border Style="{StaticResource Card}">
                         <StackPanel x:Name="DebloatList"/>
                     </Border>
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                        <Button x:Name="ApplyServices" Content="Apply" Style="{StaticResource FlatButton}" Click="ApplyServices_Click"/>
+                        <Button x:Name="ApplyServices" Content="应用更改" Style="{StaticResource FlatButton}" Click="ApplyServices_Click"/>
                         <TextBlock x:Name="ServicesStatus" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="12,0,0,0"/>
                     </StackPanel>
                 </StackPanel>
 
                 <!-- ================= Support ================= -->
                 <StackPanel x:Name="PageSupport" Visibility="Collapsed">
-                    <TextBlock Text="Support PearUI" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="支持与赞助 PearUI" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}" Padding="18">
                         <StackPanel>
-                            <TextBlock FontSize="15" FontWeight="SemiBold" Text="PearUI is free and open source"/>
+                            <TextBlock FontSize="15" FontWeight="SemiBold" Text="PearUI 是一款自由免费且完全开源的软件"/>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,14"
-                                       Text="It is built in spare time, with no ads and no tracking. If PearUI makes your desktop nicer, you can help keep it going with a contribution. Every bit helps with development and new features."/>
+                                       Text="作者利用业余时间倾力开发，无任何商业广告与隐私追踪。如果 PearUI 让您的 Windows 桌面更加美观顺手，欢迎支持该项目的持续维护与更新。"/>
                             <WrapPanel x:Name="SupportLinks"/>
                             <TextBlock x:Name="SupportStatus" Style="{StaticResource Hint}" Margin="0,8,0,0"/>
 
@@ -501,58 +501,58 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="Other ways to help" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
+                    <TextBlock Text="其他支持方式" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
                     <Border Style="{StaticResource Card}" Padding="18">
                         <StackPanel>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,12"
-                                       Text="Money isn't the only way. A star, a bug report or a pull request helps just as much."/>
+                                       Text="除了赞助，在 GitHub 上点亮 Star、提交 Bug 报告、提出新功能建议或贡献代码，都是对项目莫大的支持！"/>
                             <WrapPanel>
-                                <Button x:Name="StarButton" Content="Star on GitHub" Style="{StaticResource FlatButton}" Margin="0,0,8,8" Click="SupportLink_Click"/>
-                                <Button x:Name="IssuesButton" Content="Report a Bug or Suggest an Idea" Style="{StaticResource FlatButton}" Margin="0,0,8,8" Click="SupportLink_Click"/>
-                                <Button x:Name="ContributeButton" Content="Contribute Code" Style="{StaticResource FlatButton}" Margin="0,0,8,8" Click="SupportLink_Click"/>
+                                <Button x:Name="StarButton" Content="在 GitHub 上点 Star" Style="{StaticResource FlatButton}" Margin="0,0,8,8" Click="SupportLink_Click"/>
+                                <Button x:Name="IssuesButton" Content="反馈 Bug 或提出功能建议" Style="{StaticResource FlatButton}" Margin="0,0,8,8" Click="SupportLink_Click"/>
+                                <Button x:Name="ContributeButton" Content="参与代码贡献" Style="{StaticResource FlatButton}" Margin="0,0,8,8" Click="SupportLink_Click"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="Contributors" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
+                    <TextBlock Text="贡献者致谢" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
                     <Border Style="{StaticResource Card}" Padding="14">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10" Text="Thank you to everyone who has helped build PearUI."/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10" Text="衷心感谢所有为 PearUI 项目建设贡献力量的朋友。"/>
                             <WrapPanel x:Name="ContributorsPanel"/>
                             <TextBlock x:Name="ContributorsStatus" Style="{StaticResource Hint}" Margin="4,6,0,0"/>
-                            <Button x:Name="AllContributorsButton" Content="See Everyone on GitHub" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="SupportLink_Click"/>
+                            <Button x:Name="AllContributorsButton" Content="在 GitHub 上查看全部贡献者名单" Style="{StaticResource FlatButton}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="SupportLink_Click"/>
                         </StackPanel>
                     </Border>
                 </StackPanel>
 
                 <!-- ================= About ================= -->
                 <StackPanel x:Name="PageAbout" Visibility="Collapsed">
-                    <TextBlock Text="About PearUI" Style="{StaticResource SectionTitle}"/>
+                    <TextBlock Text="关于 PearUI" Style="{StaticResource SectionTitle}"/>
                     <Border Style="{StaticResource Card}" Padding="18">
                         <StackPanel>
                             <TextBlock x:Name="VersionText" FontSize="15" FontWeight="SemiBold"/>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,14"
-                                       Text="The best of Mac, Linux and Windows on your Windows PC: a menu bar, Dock, search and Control Center from the Mac, and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files."/>
+                                       Text="在 Windows 上畅享 Mac、Linux 与 Windows 的精粹融合：来自 Mac 的顶部菜单栏、程序坞、全局搜索与控制中心，以及来自 Linux 的平铺快捷键与极速终端。PearUI 与资源管理器协同运行，绝不修改破坏任何系统关键文件。"/>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                <Button x:Name="CheckUpdatesButton" Content="Check for Updates" Style="{StaticResource AccentButton}" Click="CheckUpdates_Click"/>
+                                <Button x:Name="CheckUpdatesButton" Content="检查软件更新" Style="{StaticResource AccentButton}" Click="CheckUpdates_Click"/>
                                 <TextBlock x:Name="UpdateStatus" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="12,0,0,0"/>
                             </StackPanel>
-                            <CheckBox x:Name="AutoCheckUpdates" Content="Check for updates automatically and offer to install them"/>
+                            <CheckBox x:Name="AutoCheckUpdates" Content="自动检查新版本并提示安装更新"/>
                             <TextBlock Style="{StaticResource Hint}" Margin="0,2,0,14"
-                                       Text="PearUI looks at its GitHub releases a few times a day. Updating keeps your settings and restarts PearUI on the new version."/>
+                                       Text="PearUI 每天会自动检查 GitHub Releases 页面。更新过程将完整保留您的偏好设置，并在完成后自动重启进入新版本。"/>
                             <WrapPanel>
-                                <Button Content="Show Welcome Tour" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="Tour_Click"/>
-                                <Button Content="Open Settings Folder" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="OpenFolder_Click"/>
-                                <Button Content="Privacy Policy" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="Privacy_Click"/>
-                                <Button Content="Quit PearUI" Style="{StaticResource FlatButton}" Click="Quit_Click"/>
+                                <Button Content="重新观看欢迎向导" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="Tour_Click"/>
+                                <Button Content="打开配置文件所在目录" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="OpenFolder_Click"/>
+                                <Button Content="隐私政策" Style="{StaticResource FlatButton}" Margin="0,0,8,0" Click="Privacy_Click"/>
+                                <Button Content="退出 PearUI" Style="{StaticResource FlatButton}" Click="Quit_Click"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="More apps by Guru Swarupa" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
+                    <TextBlock Text="原作者 Guru Swarupa 的其他精选开源应用" Style="{StaticResource SectionTitle}" Margin="0,22,0,6"/>
                     <Border Style="{StaticResource Card}" Padding="14">
                         <StackPanel>
-                            <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10" Text="Other free and open source apps from the same developer."/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="4,0,0,10" Text="来自同一开发者的其他免费开源实用工具。"/>
                             <StackPanel x:Name="OtherAppsPanel"/>
                         </StackPanel>
                     </Border>

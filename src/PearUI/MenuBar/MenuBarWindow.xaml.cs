@@ -275,14 +275,14 @@ public partial class MenuBarWindow : OverlayWindow
             BatteryGlyph.Text = ((char)((bat.Charging || bat.PluggedIn ? 0xEBAB : 0xEBA0) + idx)).ToString();
             BatteryPercent.Text = s.ShowBatteryPercent ? bat.Percent + "%" : "";
             BatteryPercent.Visibility = s.ShowBatteryPercent ? Visibility.Visible : Visibility.Collapsed;
-            BatteryButton.ToolTip = $"Battery {bat.Percent}%" + (bat.Charging ? " (charging)" : bat.PluggedIn ? " (plugged in)" : "");
+            BatteryButton.ToolTip = $"电池电量 {bat.Percent}%" + (bat.Charging ? " (正在充电)" : bat.PluggedIn ? " (已接通电源)" : "");
         }
 
         // Network
         var net = SystemStatus.GetNetwork();
         WifiGlyph.Text = net.Connected && !net.IsWifi ? "" : "";
         WifiGlyph.Opacity = net.Connected ? 1 : 0.35;
-        WifiButton.ToolTip = net.Connected ? (net.Name ?? "Connected") : "Not connected";
+        WifiButton.ToolTip = net.Connected ? (net.Name ?? "已连接") : "未连接网络";
 
         // Bluetooth (only shown while the radio is on)
         BluetoothButton.Visibility = await SystemStatus.GetRadioStateAsync(Windows.Devices.Radios.RadioKind.Bluetooth) == true
@@ -293,7 +293,7 @@ public partial class MenuBarWindow : OverlayWindow
         bool mute = AudioVolume.GetMute();
         VolumeButton.Visibility = v < 0 ? Visibility.Collapsed : Visibility.Visible;
         VolumeGlyph.Text = mute ? "" : v <= 0.001 ? "" : v < 0.34 ? "" : v < 0.67 ? "" : "";
-        VolumeButton.ToolTip = mute ? "Muted" : $"Volume {(int)Math.Round(v * 100)}%";
+        VolumeButton.ToolTip = mute ? "已静音" : $"系统音量 {(int)Math.Round(v * 100)}%";
 
         await UpdateMediaAsync();
     }
@@ -396,7 +396,7 @@ public partial class MenuBarWindow : OverlayWindow
     }
 
     // ===================== menus =====================
-    private static readonly string[] Titles = { "File", "Edit", "View", "Window", "Help" };
+    private static readonly string[] Titles = { "文件", "编辑", "显示", "窗口", "帮助" };
 
     private void BuildMenuTitles()
     {
@@ -460,28 +460,28 @@ public partial class MenuBarWindow : OverlayWindow
     private static List<GlassMenu.Entry> Menu(params GlassMenu.Entry[] items) => items.ToList();
 
     private List<GlassMenu.Entry> BuildLogoMenu() => Menu(
-        Item("About This PC", () => PearUI.Settings.AboutThisPcWindow.ShowWindow()),
+        Item("关于本机", () => PearUI.Settings.AboutThisPcWindow.ShowWindow()),
         null,
-        Item("System Settings…", () => Launch.Settings()),
-        Item("All Apps", () => App.Instance.ToggleAllApps(), SettingsStore.Current.AllAppsHotkey),
-        Item("Microsoft Store…", () => Launch.Open("ms-windows-store:")),
-        Item("Terminal", () => Launch.Terminal(), "Win+T"),
+        Item("系统设置…", () => Launch.Settings()),
+        Item("全部应用 (启动台)", () => App.Instance.ToggleAllApps(), SettingsStore.Current.AllAppsHotkey),
+        Item("微软应用商店 (Microsoft Store)…", () => Launch.Open("ms-windows-store:")),
+        Item("极速终端", () => Launch.Terminal(), "Win+T"),
         null,
-        Item("Recent Files", () => Launch.Open(@"shell:recent")),
+        Item("最近打开的文件", () => Launch.Open(@"shell:recent")),
         null,
-        Item("Force Quit…", () => Launch.Open("taskmgr.exe"), "Ctrl+Shift+Esc"),
+        Item("强制退出 (任务管理器)…", () => Launch.Open("taskmgr.exe"), "Ctrl+Shift+Esc"),
         null,
-        Item("Sleep", Launch.Sleep),
-        Item("Restart…", Launch.Restart),
-        Item("Shut Down…", Launch.ShutDown),
+        Item("睡眠", Launch.Sleep),
+        Item("重新启动…", Launch.Restart),
+        Item("关机…", Launch.ShutDown),
         null,
-        Item("Lock Screen", Launch.Lock, "Win+L"),
-        Item($"Log Out {Environment.UserName}…", Launch.LogOut),
+        Item("锁定屏幕", Launch.Lock, "Win+L"),
+        Item($"注销 {Environment.UserName}…", Launch.LogOut),
         null,
-        Item("Welcome to PearUI…", () => App.Instance.ShowOnboarding()),
-        Item("PearUI Settings…", () => App.Instance.ShowSettings()),
-        Item("Check for Updates…", async () => Shell.ShortcutToast.Show("", await App.Instance.CheckForUpdates(manual: true))),
-        Item("Quit PearUI", () => App.Instance.Quit()));
+        Item("欢迎使用 PearUI (新手指引)…", () => App.Instance.ShowOnboarding()),
+        Item("PearUI 偏好设置…", () => App.Instance.ShowSettings()),
+        Item("检查软件更新…", async () => Shell.ShortcutToast.Show("", await App.Instance.CheckForUpdates(manual: true))),
+        Item("退出 PearUI", () => App.Instance.Quit()));
 
     private List<GlassMenu.Entry> BuildAppMenu()
     {
@@ -489,26 +489,26 @@ public partial class MenuBarWindow : OverlayWindow
         if (app == null)
         {
             return Menu(
-                Item("New File Explorer Window", () => Launch.Open("explorer.exe")),
-                Item("Change Wallpaper…", () => Launch.Settings("personalization-background")),
+                Item("新建文件资源管理器窗口", () => Launch.Open("explorer.exe")),
+                Item("更换桌面壁纸…", () => Launch.Settings("personalization-background")),
                 null,
-                Item("Show Desktop", () => Win32.PressKeys(Win32.VK_LWIN, (byte)'D'), "Win+D"),
+                Item("显示桌面", () => Win32.PressKeys(Win32.VK_LWIN, (byte)'D'), "Win+D"),
                 null,
-                Item("PearUI Settings…", () => App.Instance.ShowSettings()));
+                Item("PearUI 偏好设置…", () => App.Instance.ShowSettings()));
         }
 
         // Grab the full window list for this app (ForegroundApp only describes the app).
         var running = WindowTracker.Instance.Apps.FirstOrDefault(a => a.Key == app.Key) ?? app;
         return Menu(
-            Item($"About {app.Name}", () => { if (app.ExePath != null) Launch.RevealInExplorer(app.ExePath); }, enabled: app.ExePath != null),
+            Item($"关于 {app.Name}", () => { if (app.ExePath != null) Launch.RevealInExplorer(app.ExePath); }, enabled: app.ExePath != null),
             null,
-            Item("Keep in Dock", () => App.Instance.PinApp(running), isChecked: App.Instance.IsPinned(running)),
+            Item("在程序坞中保留", () => App.Instance.PinApp(running), isChecked: App.Instance.IsPinned(running)),
             null,
-            Item($"Hide {app.Name}", () => { foreach (var w in running.Windows) WindowTracker.Minimize(w.Hwnd); }, "Win+↓"),
-            Item("Hide Others", () => HideOthers(app.Key)),
-            Item("Show All", ShowAll),
+            Item($"隐藏 {app.Name}", () => { foreach (var w in running.Windows) WindowTracker.Minimize(w.Hwnd); }, "Win+↓"),
+            Item("隐藏其他应用", () => HideOthers(app.Key)),
+            Item("显示全部", ShowAll),
             null,
-            Item($"Quit {app.Name}", () => WindowTracker.QuitApp(running), "Alt+F4"));
+            Item($"退出 {app.Name}", () => WindowTracker.QuitApp(running), "Alt+F4"));
     }
 
     private List<GlassMenu.Entry> BuildMenu(string title)
@@ -517,61 +517,61 @@ public partial class MenuBarWindow : OverlayWindow
         const byte C = K.Ctrl, S = K.Shift;
         return title switch
         {
-            "File" => Menu(
-                Item("New Window", () => K.SendTo(t(), C, (byte)'N'), "Ctrl+N"),
-                Item("New Tab", () => K.SendTo(t(), C, (byte)'T'), "Ctrl+T"),
-                Item("Open…", () => K.SendTo(t(), C, (byte)'O'), "Ctrl+O"),
+            "文件" => Menu(
+                Item("新建窗口", () => K.SendTo(t(), C, (byte)'N'), "Ctrl+N"),
+                Item("新建标签页", () => K.SendTo(t(), C, (byte)'T'), "Ctrl+T"),
+                Item("打开…", () => K.SendTo(t(), C, (byte)'O'), "Ctrl+O"),
                 null,
-                Item("Save", () => K.SendTo(t(), C, (byte)'S'), "Ctrl+S"),
-                Item("Save As…", () => K.SendTo(t(), C, S, (byte)'S'), "Ctrl+Shift+S"),
+                Item("存储 (保存)", () => K.SendTo(t(), C, (byte)'S'), "Ctrl+S"),
+                Item("存储为 (另存为)…", () => K.SendTo(t(), C, S, (byte)'S'), "Ctrl+Shift+S"),
                 null,
-                Item("Print…", () => K.SendTo(t(), C, (byte)'P'), "Ctrl+P"),
+                Item("打印…", () => K.SendTo(t(), C, (byte)'P'), "Ctrl+P"),
                 null,
-                Item("Close Window", () => WindowTracker.Close(t()), "Ctrl+W")),
-            "Edit" => Menu(
-                Item("Undo", () => K.SendTo(t(), C, (byte)'Z'), "Ctrl+Z"),
-                Item("Redo", () => K.SendTo(t(), C, (byte)'Y'), "Ctrl+Y"),
+                Item("关闭窗口", () => WindowTracker.Close(t()), "Ctrl+W")),
+            "编辑" => Menu(
+                Item("撤销", () => K.SendTo(t(), C, (byte)'Z'), "Ctrl+Z"),
+                Item("重做", () => K.SendTo(t(), C, (byte)'Y'), "Ctrl+Y"),
                 null,
-                Item("Cut", () => K.SendTo(t(), C, (byte)'X'), "Ctrl+X"),
-                Item("Copy", () => K.SendTo(t(), C, (byte)'C'), "Ctrl+C"),
-                Item("Paste", () => K.SendTo(t(), C, (byte)'V'), "Ctrl+V"),
-                Item("Select All", () => K.SendTo(t(), C, (byte)'A'), "Ctrl+A"),
+                Item("剪切", () => K.SendTo(t(), C, (byte)'X'), "Ctrl+X"),
+                Item("拷贝", () => K.SendTo(t(), C, (byte)'C'), "Ctrl+C"),
+                Item("粘贴", () => K.SendTo(t(), C, (byte)'V'), "Ctrl+V"),
+                Item("全选", () => K.SendTo(t(), C, (byte)'A'), "Ctrl+A"),
                 null,
-                Item("Find…", () => K.SendTo(t(), C, (byte)'F'), "Ctrl+F"),
+                Item("查找…", () => K.SendTo(t(), C, (byte)'F'), "Ctrl+F"),
                 null,
-                Item("Emoji & Symbols", () => K.SendTo(t(), K.Win, 0xBE /*VK_OEM_PERIOD*/), "Win+.")),
-            "View" => Menu(
-                Item("Enter Full Screen", () => K.SendTo(t(), 0x7A /*F11*/), "F11"),
+                Item("表情与符号", () => K.SendTo(t(), K.Win, 0xBE /*VK_OEM_PERIOD*/), "Win+.")),
+            "显示" => Menu(
+                Item("进入全屏幕", () => K.SendTo(t(), 0x7A /*F11*/), "F11"),
                 null,
-                Item("Zoom In", () => K.SendTo(t(), C, 0xBB /*VK_OEM_PLUS*/), "Ctrl++"),
-                Item("Zoom Out", () => K.SendTo(t(), C, 0xBD /*VK_OEM_MINUS*/), "Ctrl+-"),
-                Item("Actual Size", () => K.SendTo(t(), C, (byte)'0'), "Ctrl+0"),
+                Item("放大", () => K.SendTo(t(), C, 0xBB /*VK_OEM_PLUS*/), "Ctrl++"),
+                Item("缩小", () => K.SendTo(t(), C, 0xBD /*VK_OEM_MINUS*/), "Ctrl+-"),
+                Item("实际大小", () => K.SendTo(t(), C, (byte)'0'), "Ctrl+0"),
                 null,
-                Item("Refresh", () => K.SendTo(t(), 0x74 /*F5*/), "F5")),
-            "Window" => Menu(
-                Item("Minimize", () => WindowTracker.Minimize(t()), "Win+↓"),
-                Item("Zoom", () => WindowTracker.ToggleZoom(t()), "Win+↑"),
+                Item("刷新", () => K.SendTo(t(), 0x74 /*F5*/), "F5")),
+            "窗口" => Menu(
+                Item("最小化", () => WindowTracker.Minimize(t()), "Win+↓"),
+                Item("缩放 (最大化/还原)", () => WindowTracker.ToggleZoom(t()), "Win+↑"),
                 null,
-                Item("Tile Window to Left of Screen", () => K.SendTo(t(), K.Win, 0x25 /*Left*/), "Win+←"),
-                Item("Tile Window to Right of Screen", () => K.SendTo(t(), K.Win, 0x27 /*Right*/), "Win+→"),
-                Item("Snap Layouts…", () => K.SendTo(t(), K.Win, (byte)'Z'), "Win+Z"),
+                Item("将窗口平铺在屏幕左侧", () => K.SendTo(t(), K.Win, 0x25 /*Left*/), "Win+←"),
+                Item("将窗口平铺在屏幕右侧", () => K.SendTo(t(), K.Win, 0x27 /*Right*/), "Win+→"),
+                Item("贴靠布局…", () => K.SendTo(t(), K.Win, (byte)'Z'), "Win+Z"),
                 null,
-                Item("Mission Control", PearUI.Shell.Features.MissionControl, "Win+Tab"),
-                Item("Stage Manager", () => StageManager.StageManager.Instance.Toggle(), isChecked: StageManager.StageManager.Instance.Enabled),
-                Item("All Apps", () => App.Instance.ToggleAllApps(), SettingsStore.Current.AllAppsHotkey),
+                Item("调度中心 / 任务视图", PearUI.Shell.Features.MissionControl, "Win+Tab"),
+                Item("台前调度", () => StageManager.StageManager.Instance.Toggle(), isChecked: StageManager.StageManager.Instance.Enabled),
+                Item("全部应用 (启动台)", () => App.Instance.ToggleAllApps(), SettingsStore.Current.AllAppsHotkey),
                 null,
-                Item("Bring All to Front", () =>
+                Item("前置所有窗口", () =>
                 {
                     var app = WindowTracker.Instance.ForegroundApp;
                     var running = app == null ? null : WindowTracker.Instance.Apps.FirstOrDefault(a => a.Key == app.Key);
                     if (running != null) foreach (var w in running.Windows.AsEnumerable().Reverse()) Win32.ActivateWindow(w.Hwnd);
                 })),
             _ => Menu(
-                Item("Search…", () => App.Instance.ToggleLauncher(), SettingsStore.Current.LauncherHotkey),
+                Item("全局搜索…", () => App.Instance.ToggleLauncher(), SettingsStore.Current.LauncherHotkey),
                 null,
-                Item($"{WindowTracker.Instance.ForegroundApp?.Name ?? "App"} Help", () => K.SendTo(t(), 0x70 /*F1*/), "F1"),
-                Item("Windows Tips", () => Launch.Open("ms-get-started:")),
-                Item("PearUI Settings…", () => App.Instance.ShowSettings())),
+                Item($"{WindowTracker.Instance.ForegroundApp?.Name ?? "应用"} 帮助", () => K.SendTo(t(), 0x70 /*F1*/), "F1"),
+                Item("Windows 使用技巧", () => Launch.Open("ms-get-started:")),
+                Item("PearUI 偏好设置…", () => App.Instance.ShowSettings())),
         };
     }
 

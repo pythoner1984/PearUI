@@ -50,7 +50,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
 
     private AboutThisPcWindow() : base(SurfaceKind.Popup, noActivate: false)
     {
-        Title = "About This PC";
+        Title = "关于本机";
         FallbackCornerRadius = 12;
         Topmost = false;        // an ordinary window, not an overlay
         ShowInTaskbar = true;   // so it can be minimized and found again
@@ -96,7 +96,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         };
         Closed += (_, _) => _current = null;
 
-        _content.Child = new TextBlock { Text = "Reading system information…", Opacity = 0.55, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        _content.Child = new TextBlock { Text = "正在读取本机系统信息…", Opacity = 0.55, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         Loaded += async (_, _) =>
         {
             try { _info = await Task.Run(PcInfo.Gather); }
@@ -110,8 +110,8 @@ internal sealed class AboutThisPcWindow : OverlayWindow
     private UIElement WindowButtons()
     {
         var panel = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top };
-        panel.Children.Add(CaptionButton("", "Minimize", () => WindowState = WindowState.Minimized, false, out _));
-        panel.Children.Add(CaptionButton("", "Close", Close, true, out _));
+        panel.Children.Add(CaptionButton("", "最小化", () => WindowState = WindowState.Minimized, false, out _));
+        panel.Children.Add(CaptionButton("", "关闭", Close, true, out _));
         return panel;
     }
 
@@ -146,13 +146,13 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         var p = _info;
         _tabs.Clear();
         _tabBar.Children.Clear();
-        AddTab("Overview", Overview);
-        AddTab("Processor", Processor);
-        AddTab("Memory", Memory);
-        AddTab("Graphics", Graphics);
-        AddTab("Storage", Storage);
-        if (p.HasBattery) AddTab("Battery", Battery);
-        AddTab("Network", Network);
+        AddTab("概览", Overview);
+        AddTab("处理器", Processor);
+        AddTab("内存", Memory);
+        AddTab("显卡", Graphics);
+        AddTab("存储空间", Storage);
+        if (p.HasBattery) AddTab("电池", Battery);
+        AddTab("网络", Network);
         Select(_selected);
     }
 
@@ -291,21 +291,21 @@ internal sealed class AboutThisPcWindow : OverlayWindow
             row++;
         }
         var firstDisk = p.Disks.FirstOrDefault();
-        Fact("Model", (p.Model + (p.Manufacturer.Length > 0 ? $" ({p.Manufacturer})" : "")).Trim());
-        Fact("Processor", $"{Tidy(p.CpuName)}" + (p.CpuCores > 0 ? $" · {p.CpuCores} cores, {p.CpuThreads} threads" : ""), HardwareIcons.Cpu(22));
-        Fact("Memory", p.RamSummary, HardwareIcons.Ram(22));
-        Fact("Startup Disk", StartupDisk(), firstDisk != null ? DiskIcon(firstDisk, 22) : HardwareIcons.Ssd(22));
-        Fact("Graphics", gpu, HardwareIcons.Gpu(22));
+        Fact("设备型号", (p.Model + (p.Manufacturer.Length > 0 ? $" ({p.Manufacturer})" : "")).Trim());
+        Fact("处理器", $"{Tidy(p.CpuName)}" + (p.CpuCores > 0 ? $" · {p.CpuCores} 核心，{p.CpuThreads} 线程" : ""), HardwareIcons.Cpu(22));
+        Fact("内存容量", p.RamSummary, HardwareIcons.Ram(22));
+        Fact("启动磁盘", StartupDisk(), firstDisk != null ? DiskIcon(firstDisk, 22) : HardwareIcons.Ssd(22));
+        Fact("图形显卡", gpu, HardwareIcons.Gpu(22));
         Fact("Wi-Fi", WifiText(), p.WifiAdapter?.Length > 0 || p.WifiOn != null ? HardwareIcons.Wifi(22, p.WifiOn != false) : null);
         Fact("Bluetooth", BluetoothText(), p.BluetoothAdapter != null ? HardwareIcons.Bluetooth(22, p.BluetoothOn != false) : null);
-        if (p.HasBattery) Fact("Battery", $"{p.BatteryPercent}%" + (IsCharging() ? " · charging" : "") + (p.BatteryDesignMwh > 0 && p.BatteryFullMwh > 0 ? $" · health {(double)p.BatteryFullMwh / p.BatteryDesignMwh:P0}" : ""), HardwareIcons.Battery(22, p.BatteryPercent, IsCharging()));
-        Fact("Serial Number", p.Serial);
+        if (p.HasBattery) Fact("电池状态", $"{p.BatteryPercent}%" + (IsCharging() ? " · 正在充电" : "") + (p.BatteryDesignMwh > 0 && p.BatteryFullMwh > 0 ? $" · 健康度 {(double)p.BatteryFullMwh / p.BatteryDesignMwh:P0}" : ""), HardwareIcons.Battery(22, p.BatteryPercent, IsCharging()));
+        Fact("序列号", p.Serial);
         right.Children.Add(facts);
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 18, 0, 0) };
-        buttons.Children.Add(PillButton("System Report…", () => { try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("msinfo32.exe") { UseShellExecute = true }); } catch { } }));
-        buttons.Children.Add(PillButton("Software Update…", () => Core.Launch.Settings("windowsupdate")));
-        buttons.Children.Add(PillButton("Copy Details", () => { try { Clipboard.SetText(ToText(p)); } catch { } }));
+        buttons.Children.Add(PillButton("系统详细报告 (msinfo32)…", () => { try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("msinfo32.exe") { UseShellExecute = true }); } catch { } }));
+        buttons.Children.Add(PillButton("Windows 系统更新…", () => Core.Launch.Settings("windowsupdate")));
+        buttons.Children.Add(PillButton("复制硬件详情", () => { try { Clipboard.SetText(ToText(p)); } catch { } }));
         right.Children.Add(buttons);
         Grid.SetColumn(right, 1);
         grid.Children.Add(right);
@@ -331,7 +331,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         var p = _info;
         string adapter = Tidy(System.Text.RegularExpressions.Regex.Replace(p.WifiAdapter ?? "", @"^Wi-Fi \(|\)$", ""));
         if (adapter.Length == 0 && p.WifiOn == null) return "";
-        string state = p.WifiOn == false ? "Off" : p.WifiNetwork?.Length > 0 ? $"Connected to {p.WifiNetwork}" : "On";
+        string state = p.WifiOn == false ? "已关闭" : p.WifiNetwork?.Length > 0 ? $"已连接到 {p.WifiNetwork}" : "已开启";
         return adapter.Length > 0 ? $"{adapter} · {state}" : state;
     }
 
@@ -339,7 +339,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
     {
         var p = _info;
         if (p.BluetoothAdapter == null) return "";
-        string state = p.BluetoothOn == false ? "Off" : p.BluetoothOn == true ? "On" : "";
+        string state = p.BluetoothOn == false ? "已关闭" : p.BluetoothOn == true ? "已开启" : "";
         return (Tidy(p.BluetoothAdapter) + (state.Length > 0 ? " · " + state : "")).Trim();
     }
 
@@ -351,7 +351,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         {
             string drive = IoPath.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows))?.TrimEnd('\\') ?? "C:";
             var v = _info.Volumes.FirstOrDefault(x => x.Letter.Equals(drive, StringComparison.OrdinalIgnoreCase));
-            string label = string.IsNullOrWhiteSpace(v?.Label) ? "Local Disk" : v.Label;
+            string label = string.IsNullOrWhiteSpace(v?.Label) ? "本地磁盘" : v.Label;
             return $"{label} ({drive})" + (v != null ? $" · {PcInfo.Bytes(v.Bytes)}" : "");
         }
         catch { return ""; }
@@ -403,7 +403,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         Line("Installed on", p.InstallDate);
         Line("Up for", p.UptimeText);
         sb.AppendLine();
-        Line("Processor", $"{p.CpuName} ({p.CpuCores} cores, {p.CpuThreads} threads)");
+        Line("Processor", $"{p.CpuName} ({p.CpuCores} 核心，{p.CpuThreads} 线程)");
         Line("Memory", p.RamSummary);
         for (int i = 0; i < p.Modules.Count; i++)
         {
@@ -496,22 +496,22 @@ internal sealed class AboutThisPcWindow : OverlayWindow
     {
         var p = _info;
         var stats = new List<UIElement>();
-        if (p.CpuCores > 0) stats.Add(Stat(p.CpuCores.ToString(), "Cores"));
-        if (p.CpuThreads > 0) stats.Add(Stat(p.CpuThreads.ToString(), "Threads"));
-        if (p.CpuBaseMhz > 0) stats.Add(Stat($"{p.CpuBaseMhz / 1000.0:0.0} GHz", "Base speed"));
+        if (p.CpuCores > 0) stats.Add(Stat(p.CpuCores.ToString(), "核心数"));
+        if (p.CpuThreads > 0) stats.Add(Stat(p.CpuThreads.ToString(), "线程数"));
+        if (p.CpuBaseMhz > 0) stats.Add(Stat($"{p.CpuBaseMhz / 1000.0:0.0} GHz", "基准主频"));
         long cacheKb = p.CpuL2Kb + p.CpuL3Kb;
-        if (cacheKb > 0) stats.Add(Stat(PcInfo.Bytes(cacheKb * 1024L).Replace(".0", ""), "Cache"));
+        if (cacheKb > 0) stats.Add(Stat(PcInfo.Bytes(cacheKb * 1024L).Replace(".0", ""), "高速缓存"));
 
         // the chip and its name on the left, the details on the right
         var chip = TallCard(HardwareIcons.Cpu(150), Tidy(p.CpuName), p.CpuMaker);
         var details = Card(
-            Heading("Details"),
-            Row("Manufacturer", p.CpuMaker),
-            Row("Socket", p.CpuSocket),
-            Row("Architecture", p.CpuArch),
-            Row("L2 cache", p.CpuL2Kb > 0 ? PcInfo.Bytes(p.CpuL2Kb * 1024L).Replace(".0", "") : ""),
-            Row("L3 cache", p.CpuL3Kb > 0 ? PcInfo.Bytes(p.CpuL3Kb * 1024L).Replace(".0", "") : ""),
-            Row("Virtualization", p.CpuVirtualization == null ? "" : p.CpuVirtualization == true ? "Enabled" : "Disabled in firmware"));
+            Heading("处理器详细规格"),
+            Row("生产制造商", p.CpuMaker),
+            Row("插槽接口", p.CpuSocket),
+            Row("处理器架构", p.CpuArch),
+            Row("二级缓存 (L2)", p.CpuL2Kb > 0 ? PcInfo.Bytes(p.CpuL2Kb * 1024L).Replace(".0", "") : ""),
+            Row("三级缓存 (L3)", p.CpuL3Kb > 0 ? PcInfo.Bytes(p.CpuL3Kb * 1024L).Replace(".0", "") : ""),
+            Row("硬件虚拟化", p.CpuVirtualization == null ? "" : p.CpuVirtualization == true ? "已开启 (VT-x / AMD-V)" : "已在 BIOS/固件中禁用"));
         details.Margin = new Thickness(0, 0, 0, 12);
         details.VerticalAlignment = VerticalAlignment.Stretch;
         chip.Margin = new Thickness(0, 0, 12, 12);
@@ -533,13 +533,13 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         int speed = p.Modules.Select(m => m.ConfiguredMhz > 0 ? m.ConfiguredMhz : m.SpeedMhz).FirstOrDefault();
         var summary = Card(
             Header(HardwareIcons.Ram(56), $"{PcInfo.Bytes(p.RamInstalled)} {type}".Trim(), string.Join(" · ", new[] { speed > 0 ? $"{speed} MHz" : "", p.RamSlots > 0 ? $"{p.Modules.Count} of {p.RamSlots} slots in use" : "", p.RamMaxCapacity > 0 ? $"up to {PcInfo.Bytes(p.RamMaxCapacity)} supported" : "" }.Where(x => x.Length > 0))),
-            Meter(p.RamTotal > 0 ? (double)used / p.RamTotal : 0, $"{PcInfo.Bytes(used)} in use", $"{PcInfo.Bytes(p.RamAvailable)} available"));
+            Meter(p.RamTotal > 0 ? (double)used / p.RamTotal : 0, $"已使用 {PcInfo.Bytes(used)}", $"可用 {PcInfo.Bytes(p.RamAvailable)}"));
 
         int slots = Math.Max(p.RamSlots, p.Modules.Count);
         var cards = new List<UIElement>();
         for (int i = 0; i < slots; i++) cards.Add(i < p.Modules.Count ? ModuleCard(p.Modules[i], i + 1) : EmptySlot(i + 1));
-        UIElement row = cards.Count > 0 ? CardRow(cards) : Card(new TextBlock { Text = "Windows didn't report the memory slots on this PC.", Opacity = 0.6 });
-        return Page((summary, false), (Heading("Memory slots"), false), (row, true));
+        UIElement row = cards.Count > 0 ? CardRow(cards) : Card(new TextBlock { Text = "系统未报告此电脑的内存插槽信息。", Opacity = 0.6 });
+        return Page((summary, false), (Heading("内存插槽"), false), (row, true));
     }
 
     private static Border ModuleCard(PcInfo.Module m, int index)
@@ -555,7 +555,7 @@ internal sealed class AboutThisPcWindow : OverlayWindow
     {
         var icon = HardwareIcons.Ram(120);
         icon.Opacity = 0.3;
-        return TallCard(icon, "Empty slot", $"Slot {index}");
+        return TallCard(icon, "空闲插槽", $"插槽 {index}");
     }
 
     private UIElement Graphics()
@@ -566,16 +566,16 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         {
             bool shared = g.Name.Contains("Intel", StringComparison.OrdinalIgnoreCase) || g.Name.Contains("UHD", StringComparison.OrdinalIgnoreCase) ||
                           g.Name.Contains("Radeon(TM) Graphics", StringComparison.OrdinalIgnoreCase) || g.Name.Contains("Radeon Graphics", StringComparison.OrdinalIgnoreCase);
-            gpus.Add(TallCard(HardwareIcons.Gpu(130), Tidy(g.Name), shared ? "Integrated · shares system memory" : "Dedicated graphics",
-                shared ? "" : "Video memory " + PcInfo.Bytes(g.VramBytes),
-                g.Driver.Length > 0 ? $"Driver {g.Driver}" : "", g.DriverDate));
+            gpus.Add(TallCard(HardwareIcons.Gpu(130), Tidy(g.Name), shared ? "核心显卡 (集成显卡) · 共享系统内存" : "独立显卡",
+                shared ? "" : "独立显存 " + PcInfo.Bytes(g.VramBytes),
+                g.Driver.Length > 0 ? $"驱动版本 {g.Driver}" : "", g.DriverDate));
         }
-        UIElement gpuRow = gpus.Count > 0 ? CardRow(gpus) : Card(new TextBlock { Text = "No graphics adapter was reported.", Opacity = 0.6 });
+        UIElement gpuRow = gpus.Count > 0 ? CardRow(gpus) : Card(new TextBlock { Text = "未检测到图形显卡。", Opacity = 0.6 });
 
         var displays = CardRow(p.Displays.Select(d => (UIElement)Card(
-            Header(HardwareIcons.Monitor(54), d.Name, d.Primary ? "Main display" : ""),
+            Header(HardwareIcons.Monitor(54), d.Name, d.Primary ? "主显示器" : "副显示器"),
             new TextBlock { Text = d.Resolution + (d.RefreshHz > 1 ? $" · {d.RefreshHz} Hz" : ""), FontSize = 13, Opacity = 0.85, Margin = new Thickness(0, 2, 0, 0) })));
-        return Page((Heading("Graphics"), false), (gpuRow, true), (Heading("Displays"), false), (displays, false));
+        return Page((Heading("显卡"), false), (gpuRow, true), (Heading("显示器"), false), (displays, false));
     }
 
     private static FrameworkElement DiskIcon(PcInfo.Disk d, double size) =>
@@ -586,17 +586,17 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         var p = _info;
         var drives = p.Disks.Select(d => (UIElement)TallCard(DiskIcon(d, 120), d.Name,
             $"{(d.Kind + (d.Bus.Length > 0 ? " · " + d.Bus : "")).Trim()} · {PcInfo.Bytes(d.Bytes)}".Trim(' ', '·'),
-            d.Health.Length > 0 ? "Health: " + d.Health : "", d.Serial.Length > 0 ? "Serial " + d.Serial : "")).ToList();
-        UIElement driveRow = drives.Count > 0 ? CardRow(drives) : Card(new TextBlock { Text = "Windows didn't report the physical drives.", Opacity = 0.6 });
+            d.Health.Length > 0 ? "健康状况: " + d.Health : "", d.Serial.Length > 0 ? "序列号: " + d.Serial : "")).ToList();
+        UIElement driveRow = drives.Count > 0 ? CardRow(drives) : Card(new TextBlock { Text = "系统未报告物理驱动器信息。", Opacity = 0.6 });
 
         var volumes = CardRow(p.Volumes.Select(v =>
         {
             long used = v.Bytes - v.FreeBytes;
             return (UIElement)Card(
                 new TextBlock { Text = $"{v.Letter}  {v.Label}".Trim() + (v.FileSystem.Length > 0 ? "  ·  " + v.FileSystem : ""), FontWeight = FontWeights.SemiBold, FontSize = 13.5 },
-                Meter(v.Bytes > 0 ? (double)used / v.Bytes : 0, $"{PcInfo.Bytes(used)} used of {PcInfo.Bytes(v.Bytes)}", $"{PcInfo.Bytes(v.FreeBytes)} free"));
+                Meter(v.Bytes > 0 ? (double)used / v.Bytes : 0, $"已用 {PcInfo.Bytes(used)} / 共 {PcInfo.Bytes(v.Bytes)}", $"剩余 {PcInfo.Bytes(v.FreeBytes)}"));
         }));
-        return Page((Heading("Drives"), false), (driveRow, true), (Heading("Volumes"), false), (volumes, false));
+        return Page((Heading("物理磁盘驱动器"), false), (driveRow, true), (Heading("分区卷"), false), (volumes, false));
     }
 
     private UIElement Battery()
@@ -605,17 +605,17 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         double health = p.BatteryDesignMwh > 0 && p.BatteryFullMwh > 0 ? (double)p.BatteryFullMwh / p.BatteryDesignMwh : 0;
         bool charging = IsCharging();
 
-        var left = TallCard(HardwareIcons.Battery(170, p.BatteryPercent, charging), p.BatteryPercent + "%", charging ? "Charging" : "On battery", p.BatteryName);
+        var left = TallCard(HardwareIcons.Battery(170, p.BatteryPercent, charging), p.BatteryPercent + "%", charging ? "正在充电" : "使用电池供电", p.BatteryName);
         left.Margin = new Thickness(0, 0, 12, 12);
 
         var stats = new List<UIElement>();
-        if (health > 0) stats.Add(Stat($"{health:P0}", "Health"));
-        if (p.BatteryCycles > 0) stats.Add(Stat(p.BatteryCycles.ToString(), "Charge cycles"));
+        if (health > 0) stats.Add(Stat($"{health:P0}", "健康度"));
+        if (p.BatteryCycles > 0) stats.Add(Stat(p.BatteryCycles.ToString(), "循环计数"));
         var details = Card(
-            Heading("Capacity"),
-            Row("Design capacity", p.BatteryDesignMwh > 0 ? $"{p.BatteryDesignMwh / 1000.0:0.0} Wh" : ""),
-            Row("Full charge capacity", p.BatteryFullMwh > 0 ? $"{p.BatteryFullMwh / 1000.0:0.0} Wh" : ""),
-            Row("Health", health > 0 ? $"{health:P0} of its original capacity" : ""));
+            Heading("电池容量与寿命"),
+            Row("出厂设计容量", p.BatteryDesignMwh > 0 ? $"{p.BatteryDesignMwh / 1000.0:0.0} Wh" : ""),
+            Row("当前满电容量", p.BatteryFullMwh > 0 ? $"{p.BatteryFullMwh / 1000.0:0.0} Wh" : ""),
+            Row("电池健康度", health > 0 ? $"出厂设计容量的 {health:P0}" : ""));
         details.Margin = new Thickness(0, 0, 0, 12);
         details.VerticalAlignment = VerticalAlignment.Stretch;
 
@@ -653,16 +653,16 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         foreach (var n in p.Network.Where(x => x.Kind != "Wi-Fi"))
         {
             string speed = n.SpeedBps > 0 ? (n.SpeedBps >= 1_000_000_000 ? $"{n.SpeedBps / 1_000_000_000.0:0.#} Gbps" : $"{n.SpeedBps / 1_000_000} Mbps") : "";
-            cards.Add(TallCard(HardwareIcons.Monitor(110), n.Kind + " connection", Tidy(n.Name), n.Ipv4.Length > 0 ? "IP address " + n.Ipv4 : "", n.Mac.Length > 0 ? "MAC address " + n.Mac : "", speed.Length > 0 ? "Link speed " + speed : ""));
+            cards.Add(TallCard(HardwareIcons.Monitor(110), n.Kind + " 网络连接", Tidy(n.Name), n.Ipv4.Length > 0 ? "IP 地址: " + n.Ipv4 : "", n.Mac.Length > 0 ? "MAC 地址: " + n.Mac : "", speed.Length > 0 ? "连接速率: " + speed : ""));
         }
 
         // Wi-Fi details (address, speed) under the cards
         var wifi = p.Network.FirstOrDefault(n => n.Kind == "Wi-Fi");
         UIElement details = wifi == null ? new Border { Height = 0 } : Card(
-            Row("IP address", wifi.Ipv4),
-            Row("MAC address", wifi.Mac),
-            Row("Link speed", wifi.SpeedBps > 0 ? (wifi.SpeedBps >= 1_000_000_000 ? $"{wifi.SpeedBps / 1_000_000_000.0:0.#} Gbps" : $"{wifi.SpeedBps / 1_000_000} Mbps") : ""));
-        UIElement row = cards.Count > 0 ? CardRow(cards) : Card(new TextBlock { Text = "No active network connection.", Opacity = 0.6 });
+            Row("IPv4 地址", wifi.Ipv4),
+            Row("物理 MAC 地址", wifi.Mac),
+            Row("网络连接速率", wifi.SpeedBps > 0 ? (wifi.SpeedBps >= 1_000_000_000 ? $"{wifi.SpeedBps / 1_000_000_000.0:0.#} Gbps" : $"{wifi.SpeedBps / 1_000_000} Mbps") : ""));
+        UIElement row = cards.Count > 0 ? CardRow(cards) : Card(new TextBlock { Text = "当前无活动的网络连接。", Opacity = 0.6 });
         return Page((row, true), (details, false));
     }
 }

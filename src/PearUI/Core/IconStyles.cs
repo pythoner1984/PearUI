@@ -107,7 +107,7 @@ internal static class IconStyles
         string own = TryGet(s.IconStyleOverrides, source, out var v) && Clean(v) != null ? v : null;
 
         root.Add(new Separator());
-        root.Add(new MenuItem { Header = "Icon", IsEnabled = false, FontWeight = FontWeights.SemiBold });
+        root.Add(new MenuItem { Header = "图标样式", IsEnabled = false, FontWeight = FontWeights.SemiBold });
         MenuItem Item(string header, bool on, Action act, bool enabled = true)
         {
             var mi = new MenuItem { Header = header, IsChecked = on, IsEnabled = enabled };
@@ -115,17 +115,17 @@ internal static class IconStyles
             root.Add(mi);
             return mi;
         }
-        Item("Default (as in Settings)", !picked && own == null, () => SetFor(source, null));
+        Item("默认样式 (跟随系统设置)", !picked && own == null, () => SetFor(source, null));
         root.Add(new Separator());
-        Item("App's Own Icon", !picked && own == Original, () => SetFor(source, Original));
-        Item("Big Sur Tile", !picked && own == BigSur, () => SetFor(source, BigSur));
-        Item("WhiteSur Icon (Big Sur tile if it has none)", !picked && own is WhiteSur or Mixed, async () =>
+        Item("应用原始图标", !picked && own == Original, () => SetFor(source, Original));
+        Item("Big Sur 圆角矩形质感底板", !picked && own == BigSur, () => SetFor(source, BigSur));
+        Item("WhiteSur 主题图标 (无匹配则使用圆角底板)", !picked && own is WhiteSur or Mixed, async () =>
         {
             await WhiteSurIcons.EnsureOneAsync(name, exe, source);
             SetFor(source, WhiteSur);
         });
         root.Add(new Separator());
-        Item(MacIcons.Ready ? "macOS Icon…" : "macOS Icon… (add a key in Settings → Dock)", picked,
+        Item(MacIcons.Ready ? "macOS 官方风格图标…" : "macOS 官方风格图标… (请先在设置→程序坞中配置 API 密钥)", picked,
             () => PearUI.Settings.MacIconPickerWindow.ShowFor(name, source, null), MacIcons.Ready);
     }
 }

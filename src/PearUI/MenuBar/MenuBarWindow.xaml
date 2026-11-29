@@ -31,10 +31,10 @@
 
         <!-- ============ Right: status items + clock ============ -->
         <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,8,0">
-            <Button x:Name="BackgroundButton" Style="{StaticResource BarButton}" Click="Background_Click" ToolTip="Background apps: open or quit apps running without a window">
+            <Button x:Name="BackgroundButton" Style="{StaticResource BarButton}" Click="Background_Click" ToolTip="后台运行的应用：查看或退出无窗口常驻后台的程序">
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE70E;" FontSize="14"/>
             </Button>
-            <Button x:Name="ClipboardButton" Style="{StaticResource BarButton}" Click="Clipboard_Click" ToolTip="Clipboard history">
+            <Button x:Name="ClipboardButton" Style="{StaticResource BarButton}" Click="Clipboard_Click" ToolTip="剪贴板历史">
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE77F;" FontSize="14"/>
             </Button>
             <Button x:Name="MediaButton" Style="{StaticResource BarButton}" Visibility="Collapsed" Click="Media_Click" MaxWidth="220">
@@ -52,16 +52,16 @@
             <Button x:Name="WifiButton" Style="{StaticResource BarButton}" Click="Wifi_Click" MouseRightButtonUp="Wifi_RightClick">
                 <TextBlock x:Name="WifiGlyph" Style="{StaticResource Icon}" Text="&#xE701;" FontSize="15"/>
             </Button>
-            <Button x:Name="BluetoothButton" Style="{StaticResource BarButton}" Visibility="Collapsed" Click="Bluetooth_Click" ToolTip="Bluetooth">
+            <Button x:Name="BluetoothButton" Style="{StaticResource BarButton}" Visibility="Collapsed" Click="Bluetooth_Click" ToolTip="蓝牙">
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE702;" FontSize="15"/>
             </Button>
             <Button x:Name="VolumeButton" Style="{StaticResource BarButton}" Click="Volume_Click" MouseWheel="Volume_Wheel">
                 <TextBlock x:Name="VolumeGlyph" Style="{StaticResource Icon}" Text="&#xE995;" FontSize="15"/>
             </Button>
-            <Button x:Name="SearchButton" Style="{StaticResource BarButton}" Click="Search_Click" ToolTip="Search (launcher)">
+            <Button x:Name="SearchButton" Style="{StaticResource BarButton}" Click="Search_Click" ToolTip="全局搜索 (聚焦启动台)">
                 <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="14"/>
             </Button>
-            <Button x:Name="ControlCenterButton" Style="{StaticResource BarButton}" Click="ControlCenter_Click" ToolTip="Control Center">
+            <Button x:Name="ControlCenterButton" Style="{StaticResource BarButton}" Click="ControlCenter_Click" ToolTip="控制中心">
                 <Viewbox Width="15" Height="13">
                     <Canvas Width="16" Height="14">
                         <Rectangle Width="15" Height="5.4" Canvas.Left="0.5" Canvas.Top="0.6" RadiusX="2.7" RadiusY="2.7"

@@ -25,9 +25,9 @@ public sealed class BackgroundAppsPopup : BarPopup
     {
         FallbackCornerRadius = 12;
 
-        var title = new TextBlock { Text = "Background apps", FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(16, 14, 16, 2) };
+        var title = new TextBlock { Text = "后台运行的应用", FontSize = 14, FontWeight = FontWeights.SemiBold, Margin = new Thickness(16, 14, 16, 2) };
         title.SetResourceReference(TextBlock.ForegroundProperty, "Brush.Text");
-        var hint = new TextBlock { Text = "Click to open. Right-click or ✕ to quit.", FontSize = 11.5, Margin = new Thickness(16, 0, 16, 6) };
+        var hint = new TextBlock { Text = "点击打开应用，右键单击或点击 ✕ 退出。", FontSize = 11.5, Margin = new Thickness(16, 0, 16, 6) };
         hint.SetResourceReference(TextBlock.ForegroundProperty, "Brush.SecondaryText");
 
         _scroll.Content = _grid;
@@ -58,7 +58,7 @@ public sealed class BackgroundAppsPopup : BarPopup
         _grid.Children.Clear();
         if (apps.Count == 0)
         {
-            var none = new TextBlock { Text = "No apps are running in the background.", FontSize = 13, Margin = new Thickness(8, 12, 8, 16), Opacity = 0.6 };
+            var none = new TextBlock { Text = "当前无正在后台常驻运行的应用。", FontSize = 13, Margin = new Thickness(8, 12, 8, 16), Opacity = 0.6 };
             none.SetResourceReference(TextBlock.ForegroundProperty, "Brush.Text");
             _grid.Children.Add(none);
         }
@@ -101,7 +101,7 @@ public sealed class BackgroundAppsPopup : BarPopup
         var x = new TextBlock
         {
             Text = "", FontSize = 9, Width = 18, Height = 18, TextAlignment = TextAlignment.Center, Padding = new Thickness(0, 4, 0, 0),
-            Cursor = Cursors.Hand, ToolTip = "Quit " + app.Name, Visibility = Visibility.Collapsed, Background = Brushes.Transparent,
+            Cursor = Cursors.Hand, ToolTip = "退出 " + app.Name, Visibility = Visibility.Collapsed, Background = Brushes.Transparent,
             HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0, 4, 4, 0),
         };
         x.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Icons");
@@ -123,15 +123,15 @@ public sealed class BackgroundAppsPopup : BarPopup
         tile.MouseLeftButtonUp += (_, _) => { BackgroundAppManager.Open(app); CloseMenu(); };
 
         var menu = new ContextMenu();
-        var open = new MenuItem { Header = "Open" };
+        var open = new MenuItem { Header = "打开" };
         open.Click += (_, _) => { BackgroundAppManager.Open(app); CloseMenu(); };
-        var quit = new MenuItem { Header = "Quit" };
+        var quit = new MenuItem { Header = "退出" };
         quit.Click += async (_, _) => await QuitAsync(app);
         menu.Items.Add(open);
         menu.Items.Add(quit);
         if (app.ExePath != null)
         {
-            var reveal = new MenuItem { Header = "Show in File Explorer" };
+            var reveal = new MenuItem { Header = "在文件资源管理器中显示" };
             reveal.Click += (_, _) => { Launch.RevealInExplorer(app.ExePath); CloseMenu(); };
             menu.Items.Add(new Separator());
             menu.Items.Add(reveal);

@@ -206,7 +206,7 @@ public partial class DockWindow : OverlayWindow
                 Background = run == null && WindowTracker.IsRunningInBackground(pin, _processes) });
         }
         if (S.DockShowAllApps)
-            list.Insert(Math.Min(1, list.Count), new Item { Kind = Kind.AllApps, Key = "allapps", Name = "All Apps" });
+            list.Insert(Math.Min(1, list.Count), new Item { Kind = Kind.AllApps, Key = "allapps", Name = "启动台" });
 
         if (S.DockShowRunningApps)
         {
@@ -223,8 +223,8 @@ public partial class DockWindow : OverlayWindow
         }
 
         list.Add(new Item { Kind = Kind.Separator, Key = "sep:system" });
-        list.Add(new Item { Kind = Kind.Downloads, Key = "downloads", Name = "Downloads", IconSource = DownloadsPath });
-        list.Add(new Item { Kind = Kind.Trash, Key = "trash", Name = "Recycle Bin", IconSource = TrashParsingName });
+        list.Add(new Item { Kind = Kind.Downloads, Key = "downloads", Name = "下载", IconSource = DownloadsPath });
+        list.Add(new Item { Kind = Kind.Trash, Key = "trash", Name = "废纸篓", IconSource = TrashParsingName });
 
         var old = _items.ToDictionary(i => i.Key, i => i);
         IconLayer.Children.Clear();
@@ -775,9 +775,9 @@ public partial class DockWindow : OverlayWindow
         switch (it.Kind)
         {
             case Kind.Trash:
-                Add("Open", () => Launch.Open("shell:RecycleBinFolder"));
+                Add("打开废纸篓", () => Launch.Open("shell:RecycleBinFolder"));
                 m.Items.Add(new Separator());
-                Add("Empty Recycle Bin", () =>
+                Add("清倒废纸篓", () =>
                 {
                     Win32.SHEmptyRecycleBin(IntPtr.Zero, null, 0);
                     _trashCount = -1;
@@ -789,12 +789,12 @@ public partial class DockWindow : OverlayWindow
             case Kind.AllApps:
                 Add("Open", () => App.Instance.ToggleAllApps());
                 m.Items.Add(new Separator());
-                Add("Remove from Dock", () => { S.DockShowAllApps = false; SettingsStore.Save(); });
+                Add("从程序坞中移除", () => { S.DockShowAllApps = false; SettingsStore.Save(); });
                 IconStyles.AddMenuItems(m.Items, "All Apps", null, IconStyles.AllAppsKey);
                 break;
 
             case Kind.Downloads:
-                Add("Open", () => Launch.Open(DownloadsPath));
+                Add("打开下载文件夹", () => Launch.Open(DownloadsPath));
                 foreach (var f in RecentDownloads())
                 {
                     if (m.Items.Count == 1) m.Items.Add(new Separator());
@@ -823,7 +823,7 @@ public partial class DockWindow : OverlayWindow
                     if (windowsOnly)
                     {
                         m.Items.Add(new Separator());
-                        Add("Show All Windows", () =>
+                        Add("显示所有窗口", () =>
                         {
                             foreach (var w in run.Windows.Where(w => w.Minimized)) Win32.ShowWindowAsync(w.Hwnd, Win32.SW_RESTORE);
                             WindowTracker.ActivateApp(run);
@@ -834,7 +834,7 @@ public partial class DockWindow : OverlayWindow
                 }
 
                 bool pinned = it.Pin != null;
-                Add(pinned ? "Remove from Dock" : "Keep in Dock", () =>
+                Add(pinned ? "从程序坞中移除" : "在程序坞中保留", () =>
                 {
                     if (pinned) App.Instance.Unpin(it.Pin);
                     else if (run != null) App.Instance.PinApp(run);
@@ -845,13 +845,13 @@ public partial class DockWindow : OverlayWindow
                     }
                 });
                 string exe = run?.ExePath ?? it.Pin?.ExePath;
-                if (exe != null) Add("Show in File Explorer", () => Launch.RevealInExplorer(exe));
+                if (exe != null) Add("在文件资源管理器中显示", () => Launch.RevealInExplorer(exe));
                 m.Items.Add(new Separator());
-                Add(run != null ? "New Window" : "Open", () => LaunchNew(it));
+                Add(run != null ? "打开新窗口" : "打开", () => LaunchNew(it));
                 if (run != null)
                 {
-                    Add("Hide", () => { foreach (var w in run.Windows) WindowTracker.Minimize(w.Hwnd); });
-                    Add("Quit", () => WindowTracker.QuitApp(run));
+                    Add("隐藏", () => { foreach (var w in run.Windows) WindowTracker.Minimize(w.Hwnd); });
+                    Add("退出", () => WindowTracker.QuitApp(run));
                 }
                 break;
         }

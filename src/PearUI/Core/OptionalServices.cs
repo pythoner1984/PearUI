@@ -15,9 +15,9 @@ public static class OptionalServices
 
     public static readonly Def[] All =
     {
-        new("SysMain", "SysMain (Superfetch)", "Pre-loads apps into memory. Gives little on an SSD and adds background disk use.", 2),
-        new("PhoneSvc", "Phone Service", "Only used by Phone Link and cellular features.", 3),
-        new("Spooler", "Print Spooler", "Only needed if you print. Turn it back on before printing.", 2),
+        new("SysMain", "SysMain (Superfetch / 预加载服务)", "将常用应用预加载到内存中。若使用固态硬盘 (SSD) 且希望释放更多可用内存，可将其禁用。", 2),
+        new("PhoneSvc", "手机连接服务 (Phone Link)", "仅供“手机连接”应用和蜂窝移动网络功能使用。若不使用可放心禁用。", 3),
+        new("Spooler", "打印后台处理程序 (Print Spooler)", "仅在连接打印机打印文件时需要。若这台电脑从不连接打印机，可将其禁用。", 2),
     };
 
     private static readonly HashSet<string> Allowed = All.Select(d => d.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);

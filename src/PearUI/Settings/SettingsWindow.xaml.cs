@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
@@ -93,7 +93,7 @@ public partial class SettingsWindow : Shell.OverlayWindow
         MacContextMenuBox.IsChecked = S.MacContextMenu;
         ReplaceStartMenu.IsChecked = S.ReplaceStartMenu;
         AutoCheckUpdates.IsChecked = S.AutoCheckUpdates;
-        UpdateStatus.Text = S.LastUpdateCheck > DateTime.MinValue ? "Last checked " + S.LastUpdateCheck.ToLocalTime().ToString("g") : "";
+        UpdateStatus.Text = S.LastUpdateCheck > DateTime.MinValue ? "上次检查时间：" + S.LastUpdateCheck.ToLocalTime().ToString("g") : "";
         ThemeBox.SelectedIndex = S.Theme switch { "Light" => 1, "Dark" => 2, _ => 0 };
         AccentBox.SelectedItem = ThemeManager.AccentNames.Contains(S.Accent) ? S.Accent : "System";
         UseBlur.IsChecked = S.UseBlur;
@@ -190,9 +190,9 @@ public partial class SettingsWindow : Shell.OverlayWindow
                     bool done = false;
                     var (found, total) = await WhiteSurIcons.BuildAllAsync(new Progress<string>(m => { if (!done) IconStyleStatus.Text = m; }));
                     done = true;
-                    IconStyleStatus.Text = $"{found} of {total} apps have a WhiteSur icon; the rest got a Big Sur tile.";
+                    IconStyleStatus.Text = $"{found} / {total} 款应用已匹配到 WhiteSur 主题图标；其余应用采用 Big Sur 圆角底板。";
                 }
-                catch (Exception ex) { IconStyleStatus.Text = "Could not get the WhiteSur icons: " + ex.Message; }
+                catch (Exception ex) { IconStyleStatus.Text = "获取 WhiteSur 图标库失败: " + ex.Message; }
             }
             Native.ShellIcons.InvalidateAll();
             SettingsStore.Save(raiseEvent: false);
@@ -246,7 +246,7 @@ public partial class SettingsWindow : Shell.OverlayWindow
     private void FillTerminalShells()
     {
         TerminalShellBox.Items.Clear();
-        TerminalShellBox.Items.Add(new ComboBoxItem { Content = "Automatic (Bash if installed)", Tag = "" });
+        TerminalShellBox.Items.Add(new ComboBoxItem { Content = "自动选择 (若已安装 Bash 则优先使用)", Tag = "" });
         foreach (var shell in Terminal.ShellCatalog.All())
             TerminalShellBox.Items.Add(new ComboBoxItem { Content = shell.Name, Tag = shell.Id, ToolTip = shell.Exe });
         TerminalShellBox.SelectedIndex = 0;
@@ -287,9 +287,9 @@ public partial class SettingsWindow : Shell.OverlayWindow
             TerminalCommandsList.Children.Add(grid);
         }
 
-        Row("update", "Windows Update", "Install Windows updates quietly in the background (asks for administrator rights)", true);
-        Row("update all", "Windows Update", "Install everything: regular and optional updates (preview updates, drivers). \"update optional\" does the same", false);
-        Row("info", "PearUI", "Show a summary of this PC: system, CPU, memory, disks and more", false);
+        Row("update", "Windows Update", "在后台静默安装 Windows 系统更新 (需要管理员权限授权)", true);
+        Row("update all", "Windows Update", "完整安装所有更新：包括常规更新及可选更新 (预览体验补丁、硬件驱动)。\"update optional\" 效果相同", false);
+        Row("info", "PearUI", "在终端中直接查看此电脑硬件与系统摘要：CPU、内存、磁盘等", false);
         foreach (var c in Core.TerminalCommands.WgCommands)
             Row("wg " + c.Alias, "winget " + c.WingetArgs, c.Description, false);
     }
@@ -300,7 +300,7 @@ public partial class SettingsWindow : Shell.OverlayWindow
         ShortcutsList.Children.Clear();
         var list = S.Shortcuts ??= Shell.Shortcuts.Defaults();
         if (list.Count == 0)
-            ShortcutsList.Children.Add(new TextBlock { Text = "No shortcuts yet. Add one to get started.", Style = (Style)FindResource("Hint"), Margin = new Thickness(2, 6, 2, 6) });
+            ShortcutsList.Children.Add(new TextBlock { Text = "暂无快捷键。点击“添加快捷键”即可开始配置。", Style = (Style)FindResource("Hint"), Margin = new Thickness(2, 6, 2, 6) });
 
         foreach (var b in list.ToList())
         {
@@ -314,19 +314,19 @@ public partial class SettingsWindow : Shell.OverlayWindow
             };
             keys.SetResourceReference(Border.BackgroundProperty, "Brush.Hover");
 
-            string what = action == null ? "Unknown action" : action.Title;
+            string what = action == null ? "未知操作" : action.Title;
             if (action != null && action.Arg != Shell.ArgKind.None && !string.IsNullOrWhiteSpace(b.Arg)) what += ": " + b.Arg;
             var label = new TextBlock { Text = what, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis, Margin = new Thickness(12, 0, 12, 0), ToolTip = what };
             Grid.SetColumn(label, 1);
 
-            var on = new CheckBox { IsChecked = b.Enabled, VerticalAlignment = VerticalAlignment.Center, ToolTip = "Turn this shortcut on or off", Margin = new Thickness(0, 0, 8, 0) };
+            var on = new CheckBox { IsChecked = b.Enabled, VerticalAlignment = VerticalAlignment.Center, ToolTip = "启用或关闭此快捷键", Margin = new Thickness(0, 0, 8, 0) };
             on.Click += (_, _) => { b.Enabled = on.IsChecked == true; Changed(); };
             Grid.SetColumn(on, 2);
 
-            var edit = new Button { Content = "Edit", Style = (Style)FindResource("FlatButton"), Margin = new Thickness(0, 0, 6, 0) };
+            var edit = new Button { Content = "编辑", Style = (Style)FindResource("FlatButton"), Margin = new Thickness(0, 0, 6, 0) };
             edit.Click += (_, _) => EditShortcut(b);
             Grid.SetColumn(edit, 3);
-            var remove = new Button { Content = "Remove", Style = (Style)FindResource("FlatButton") };
+            var remove = new Button { Content = "删除", Style = (Style)FindResource("FlatButton") };
             remove.Click += (_, _) => { S.Shortcuts.Remove(b); Changed(); BuildShortcuts(); };
             Grid.SetColumn(remove, 4);
 
@@ -342,7 +342,7 @@ public partial class SettingsWindow : Shell.OverlayWindow
     private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
     {
         CheckUpdatesButton.IsEnabled = false;
-        UpdateStatus.Text = "Checking…";
+        UpdateStatus.Text = "正在检查更新…";
         UpdateStatus.Text = await App.Instance.CheckForUpdates(manual: true);
         CheckUpdatesButton.IsEnabled = true;
     }
@@ -564,7 +564,7 @@ public partial class SettingsWindow : Shell.OverlayWindow
             };
             chip.SetResourceReference(Border.BackgroundProperty, "Brush.Hover");
             Grid.SetColumn(chip, 1);
-            var change = new Button { Content = "Change…", Style = (Style)FindResource("FlatButton") };
+            var change = new Button { Content = "更改…", Style = (Style)FindResource("FlatButton") };
             change.Click += (_, _) => ChangeTerminalKey(def);
             Grid.SetColumn(change, 2);
 
@@ -612,7 +612,7 @@ public partial class SettingsWindow : Shell.OverlayWindow
 
     private void ResetShortcuts_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(this, "Replace all your shortcuts with the defaults?", "PearUI", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+        if (MessageBox.Show(this, "确定要将所有自定义快捷键恢复为默认设置吗？", "PearUI", MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
         S.Shortcuts = Shell.Shortcuts.Defaults();
         Changed();
         BuildShortcuts();
@@ -808,8 +808,8 @@ public partial class SettingsWindow : Shell.OverlayWindow
 
     private void PinReset_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(this, "Replace the apps in the Dock with the default set?", "Reset Dock",
-                MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+        if (MessageBox.Show(this, "确定要将程序坞中的所有应用恢复为初始默认列表吗？", "重置程序坞",
+            MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
         S.PinnedApps = null;
         SettingsStore.Save(raiseEvent: false);
         SettingsStore.Load(); // recreates the defaults

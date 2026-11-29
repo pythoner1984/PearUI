@@ -35,7 +35,7 @@ public sealed class WallpaperPicker : StackPanel
     }
 
     private readonly List<TileState> _tiles = new();
-    private readonly TextBlock _status = new() { FontSize = 12.5, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 4, 0, 8), Text = "Loading wallpapers…" };
+    private readonly TextBlock _status = new() { FontSize = 12.5, TextAlignment = TextAlignment.Center, Margin = new Thickness(0, 4, 0, 8), Text = "正在加载壁纸图库…" };
     private readonly ScrollViewer _scroll;
     private readonly StackPanel _list = new();
     private readonly List<(Border Pill, TextBlock Text, string Name)> _chips = new();
@@ -83,14 +83,14 @@ public sealed class WallpaperPicker : StackPanel
         _scroll.ScrollChanged += (_, _) => LoadVisibleThumbs();
         Children.Add(_scroll);
 
-        var lockBox = new CheckBox { Content = "Also use it as the lock screen picture", IsChecked = _alsoLockScreen, Margin = new Thickness(2, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center };
+        var lockBox = new CheckBox { Content = "同时设为锁屏壁纸", IsChecked = _alsoLockScreen, Margin = new Thickness(2, 8, 0, 0), HorizontalAlignment = HorizontalAlignment.Center };
         lockBox.SetResourceReference(Control.ForegroundProperty, "Brush.Text");
         lockBox.Click += (_, _) => _alsoLockScreen = lockBox.IsChecked == true;
         Children.Add(lockBox);
 
         _revert = new Button
         {
-            Content = "Keep my original wallpaper", Style = (Style)Application.Current.FindResource("FlatButton"), Background = Brushes.Transparent,
+            Content = "恢复我的原始壁纸", Style = (Style)Application.Current.FindResource("FlatButton"), Background = Brushes.Transparent,
             Padding = new Thickness(14, 7, 14, 8), FontSize = 14, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 0),
             Visibility = _chosen == null ? Visibility.Collapsed : Visibility.Visible,
         };
@@ -99,7 +99,7 @@ public sealed class WallpaperPicker : StackPanel
             WallpaperCatalog.Restore(_original);
             _chosen = null;
             RefreshTiles();
-            _status.Text = "Back to your original wallpaper.";
+            _status.Text = "已恢复为您的原始壁纸。";
         };
         Children.Add(_revert);
 
@@ -112,12 +112,12 @@ public sealed class WallpaperPicker : StackPanel
         try
         {
             _items ??= await WallpaperCatalog.ListAsync(_thumbCts.Token);
-            _status.Text = _chosen == null ? "Click a wallpaper to set it." : "Wallpaper set. Pick another, or keep this one.";
+            _status.Text = _chosen == null ? "点击任意壁纸即可设为当前桌面。" : "壁纸已更换成功。您可以继续挑选，或保留当前壁纸。";
 
             Populate();
         }
         catch (OperationCanceledException) { }
-        catch { _status.Text = "Couldn't reach the internet. You can try again later from PearUI Settings."; }
+        catch { _status.Text = "无法连接至网络。稍后可在 PearUI 设置中重试。"; }
     }
 
     private void UpdateChips()
@@ -248,7 +248,7 @@ public sealed class WallpaperPicker : StackPanel
         foreach (var other in _tiles) other.Progress.Visibility = Visibility.Collapsed;
         t.Progress.Visibility = Visibility.Visible;
         t.ProgressText.Text = "…";
-        _status.Text = $"Downloading “{t.Item.Title}”…";
+        _status.Text = $"正在下载高清壁纸 “{t.Item.Title}”…";
         try
         {
             var progress = new Progress<double>(p => t.ProgressText.Text = $"{(int)(p * 100)}%");
@@ -256,18 +256,18 @@ public sealed class WallpaperPicker : StackPanel
             if (!WallpaperCatalog.Apply(path)) throw new InvalidOperationException("Windows refused the wallpaper.");
             _chosen = t.Item.File;
             RefreshTiles();
-            string done = $"Wallpaper set to “{t.Item.Title}”";
+            string done = $"已成功将壁纸设置为 “{t.Item.Title}”";
             if (_alsoLockScreen)
             {
                 _status.Text = done + "…";
                 bool lockOk = await WallpaperCatalog.ApplyLockScreenAsync(path);
-                done += lockOk ? " and the lock screen." : ". The lock screen could not be changed (it may be set to Windows Spotlight).";
+                done += lockOk ? " 并同步更新至锁屏。" : "。未能更改锁屏壁纸 (可能已被 Windows 聚焦占用)。";
             }
             else done += ".";
             _status.Text = done;
         }
         catch (OperationCanceledException) { }
-        catch { _status.Text = "Couldn't set that one. Check your connection and try again."; }
+        catch { _status.Text = "无法应用所选壁纸，请检查网络连接后重试。"; }
         finally { if (_applyCts == cts) t.Progress.Visibility = Visibility.Collapsed; }
     }
 }

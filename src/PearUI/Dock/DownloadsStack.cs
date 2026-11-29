@@ -22,7 +22,7 @@ public sealed class DownloadsStack : OverlayWindow
 
     private readonly string _folder;
     private readonly WrapPanel _grid = new() { Width = Cell * Columns };
-    private readonly TextBlock _empty = new() { Text = "No recent downloads", Opacity = 0.6, Margin = new Thickness(0, 24, 0, 24), HorizontalAlignment = HorizontalAlignment.Center };
+    private readonly TextBlock _empty = new() { Text = "暂无最近下载文件", Opacity = 0.6, Margin = new Thickness(0, 24, 0, 24), HorizontalAlignment = HorizontalAlignment.Center };
     private Point? _pressAt;
     private string _pressPath;
     private bool _dragging;
@@ -40,8 +40,8 @@ public sealed class DownloadsStack : OverlayWindow
         var header = new Grid { Margin = new Thickness(14, 10, 12, 6) };
         header.ColumnDefinitions.Add(new ColumnDefinition());
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        header.Children.Add(new TextBlock { Text = "Downloads", FontSize = 15, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
-        var open = new Button { Content = "Open in File Explorer", Style = (Style)FindResource("FlatButton"), Padding = new Thickness(10, 3, 10, 4), FontSize = 12 };
+        header.Children.Add(new TextBlock { Text = "下载", FontSize = 15, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center });
+        var open = new Button { Content = "在文件资源管理器中打开", Style = (Style)FindResource("FlatButton"), Padding = new Thickness(10, 3, 10, 4), FontSize = 12 };
         open.Click += (_, _) => { CloseStack(); Launch.Open(_folder); };
         Grid.SetColumn(open, 1);
         header.Children.Add(open);
@@ -191,10 +191,10 @@ public sealed class DownloadsStack : OverlayWindow
     {
         var m = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.MousePoint };
         void Add(string h, Action a) { var mi = new MenuItem { Header = h }; mi.Click += (_, _) => a(); m.Items.Add(mi); }
-        Add("Open", () => { CloseStack(); Launch.Open(path); });
-        Add("Show in File Explorer", () => { CloseStack(); Launch.RevealInExplorer(path); });
+        Add("打开", () => { CloseStack(); Launch.Open(path); });
+        Add("在文件资源管理器中显示", () => { CloseStack(); Launch.RevealInExplorer(path); });
         m.Items.Add(new Separator());
-        Add("Move to Recycle Bin", async () => { await FileOps.RecycleAsync(new[] { path }); Refresh(); });
+        Add("移到废纸篓", async () => { await FileOps.RecycleAsync(new[] { path }); Refresh(); });
         _dragging = true; // keep the stack open while its menu is up
         m.Closed += (_, _) => _dragging = false;
         m.IsOpen = true;

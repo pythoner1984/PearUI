@@ -639,9 +639,9 @@ public sealed partial class AllAppsWindow : OverlayWindow
             mi.Click += (_, _) => a();
             m.Items.Add(mi);
         }
-        Add("Open", () => LaunchApp(app));
+        Add("打开", () => LaunchApp(app));
         bool pinned = SettingsStore.Current.PinnedApps.Any(p => p.Target.Equals(app.Target, StringComparison.OrdinalIgnoreCase));
-        Add(pinned ? "Remove from Dock" : "Keep in Dock", () =>
+        Add(pinned ? "从程序坞中移除" : "在程序坞中保留", () =>
         {
             var pins = SettingsStore.Current.PinnedApps;
             var existing = pins.FirstOrDefault(p => p.Target.Equals(app.Target, StringComparison.OrdinalIgnoreCase));
@@ -649,7 +649,7 @@ public sealed partial class AllAppsWindow : OverlayWindow
             else pins.Add(new PinnedApp { Name = app.Name, Target = app.Target, ExePath = app.ExePath });
             SettingsStore.Save();
         });
-        if (app.ExePath != null) Add("Show in File Explorer", () => { CloseGrid(animated: true); Launch.RevealInExplorer(app.ExePath); });
+        if (app.ExePath != null) Add("在文件资源管理器中显示", () => { CloseGrid(animated: true); Launch.RevealInExplorer(app.ExePath); });
         IconStyles.AddMenuItems(m.Items, app.Name, app.ExePath, AppCatalog.Instance.IconFor(app.Target));
         AddFolderMenuItems(m, app);
         m.IsOpen = true;

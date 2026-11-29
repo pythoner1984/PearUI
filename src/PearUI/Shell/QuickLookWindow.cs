@@ -50,7 +50,7 @@ internal sealed class QuickLookWindow : OverlayWindow
         _path = path;
         _returnTo = returnTo;
         _isDir = Directory.Exists(path);
-        Title = "Quick Look";
+        Title = "快速预览 (Quick Look)";
         FallbackCornerRadius = 14;
         SizeToContent = SizeToContent.Manual;
 
@@ -185,7 +185,7 @@ internal sealed class QuickLookWindow : OverlayWindow
         texts.Children.Add(name);
         texts.Children.Add(info);
 
-        var open = Pill("Open", () => OpenFile());
+        var open = Pill("打开文件", () => OpenFile());
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });                       // back
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });                       // icon
@@ -196,7 +196,7 @@ internal sealed class QuickLookWindow : OverlayWindow
             var back = new TextBlock
             {
                 Text = "\uE72B", FontSize = 15, Width = 34, Height = 34, TextAlignment = TextAlignment.Center, Padding = new Thickness(0, 9, 0, 0),
-                Cursor = Cursors.Hand, ToolTip = "Back (Left arrow)", Background = Brushes.Transparent, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
+                Cursor = Cursors.Hand, ToolTip = "返回上一层 (按向左键)", Background = Brushes.Transparent, Margin = new Thickness(12, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
             };
             back.SetResourceReference(TextBlock.FontFamilyProperty, "Font.Icons");
             back.MouseLeftButtonUp += (_, _) => GoBack();
@@ -228,11 +228,11 @@ internal sealed class QuickLookWindow : OverlayWindow
             if (_isDir)
             {
                 int items = Directory.EnumerateFileSystemEntries(_path).Take(10_000).Count();
-                return $"Folder · {items} item{(items == 1 ? "" : "s")}";
+                return $"文件夹 · 包含 {items} 个项目";
             }
             var fi = new FileInfo(_path);
-            string kind = fi.Extension.Length > 1 ? fi.Extension[1..].ToUpperInvariant() + " file" : "File";
-            return $"{kind} · {Size(fi.Length)} · modified {fi.LastWriteTime:d MMM yyyy, HH:mm}";
+            string kind = fi.Extension.Length > 1 ? fi.Extension[1..].ToUpperInvariant() + " 文件" : "文件";
+            return $"{kind} · {Size(fi.Length)} · 修改日期 {fi.LastWriteTime:yyyy-MM-dd HH:mm}";
         }
         catch { return ""; }
     }
@@ -304,7 +304,7 @@ internal sealed class QuickLookWindow : OverlayWindow
         if (Array.IndexOf(buffer, (byte)0, 0, Math.Min(read, 4096)) >= 0) return null; // binary
         using var reader = new StreamReader(new MemoryStream(buffer, 0, read), Encoding.UTF8, true);
         string text = reader.ReadToEnd();
-        if (read == buffer.Length) text += "\n\n… (preview shows the first 200 KB)";
+        if (read == buffer.Length) text += "\n\n… (快速预览仅显示前 200 KB 文本内容)";
 
         var box = new TextBox
         {
@@ -334,7 +334,7 @@ internal sealed class QuickLookWindow : OverlayWindow
         {
             var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(_path);
             var doc = await Windows.Data.Pdf.PdfDocument.LoadFromFileAsync(file);
-            if (doc.IsPasswordProtected) { note.Text = "This PDF is password protected. Press Enter to open it."; return; }
+            if (doc.IsPasswordProtected) { note.Text = "此 PDF 文件受密码保护。按 Enter 回车键在外部打开。"; return; }
 
             int count = (int)Math.Min(doc.PageCount, 80);
             for (int i = 0; i < count && !_closing; i++)
@@ -363,11 +363,11 @@ internal sealed class QuickLookWindow : OverlayWindow
                 pages.Children.Add(sheet);
             }
             if (doc.PageCount > count)
-                pages.Children.Add(new TextBlock { Text = $"Showing the first {count} of {doc.PageCount} pages", Opacity = 0.5, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center });
+                pages.Children.Add(new TextBlock { Text = $"仅预览前 {count} 页 (共 {doc.PageCount} 页)", Opacity = 0.5, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center });
         }
         catch
         {
-            if (pages.Children.Contains(note)) note.Text = "Can't preview this PDF. Press Enter to open it.";
+            if (pages.Children.Contains(note)) note.Text = "无法预览此 PDF。按 Enter 回车键在外部打开。";
         }
     }
 
@@ -376,7 +376,7 @@ internal sealed class QuickLookWindow : OverlayWindow
         w = 860; h = 520;
         var host = new Grid { Margin = new Thickness(14, 0, 14, 14), Background = Brushes.Transparent };
         _media = new MediaElement { LoadedBehavior = MediaState.Manual, UnloadedBehavior = MediaState.Manual, Stretch = Stretch.Uniform, Volume = 0.8 };
-        var note = new TextBlock { Text = "Click to pause or play", HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Opacity = 0.45, FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) };
+        var note = new TextBlock { Text = "点击以暂停或播放", HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom, Opacity = 0.45, FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) };
         var fallbackHolder = new Grid { Visibility = Visibility.Collapsed };
         _media.MediaOpened += (_, _) => { _media.Play(); };
         _media.MediaFailed += (_, _) =>
@@ -404,10 +404,10 @@ internal sealed class QuickLookWindow : OverlayWindow
                 .Where(f => !f.Attributes.HasFlag(FileAttributes.Hidden) && !f.Attributes.HasFlag(FileAttributes.System))
                 .OrderByDescending(f => f is DirectoryInfo).ThenBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)
                 .Take(500).ToList();
-            if (entries.Count == 0) list.Children.Add(new TextBlock { Text = "This folder is empty", Opacity = 0.5, FontSize = 13, Margin = new Thickness(10, 8, 0, 0) });
+            if (entries.Count == 0) list.Children.Add(new TextBlock { Text = "此文件夹为空", Opacity = 0.5, FontSize = 13, Margin = new Thickness(10, 8, 0, 0) });
             foreach (var e in entries) list.Children.Add(FolderRow(e));
         }
-        catch { list.Children.Add(new TextBlock { Text = "Can't read this folder", Opacity = 0.5, Margin = new Thickness(10, 8, 0, 0) }); }
+        catch { list.Children.Add(new TextBlock { Text = "无法读取此文件夹内容", Opacity = 0.5, Margin = new Thickness(10, 8, 0, 0) }); }
         return new ScrollViewer { Content = list, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
     }
 

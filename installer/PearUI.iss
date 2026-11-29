@@ -38,12 +38,30 @@ CloseApplications=no
 MinVersion=10.0.19041
 
 [Languages]
+Name: "chinesesimplified"; MessagesFile: "ChineseSimplified.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
+[CustomMessages]
+chinesesimplified.StartupGroup=开机自启：
+chinesesimplified.StartupDesc=登录 Windows 时自动启动 PearUI (最高优先级)
+chinesesimplified.TerminalGroup=终端与 Linux 常用命令：
+chinesesimplified.TerminalDesc=macOS 风格终端：配置 Windows Terminal 默认以命令提示符 (CMD) 启动，并启用磨砂毛玻璃半透明效果
+chinesesimplified.LinuxToolsDesc=在命令提示符中使用 Linux 命令行工具 (ls, grep, cat, touch, sed, awk...) - 必要时自动安装 Git for Windows
+chinesesimplified.SettingUpStatus=正在配置极速终端、Linux 命令行工具与开机启动项...
+chinesesimplified.RunProgramDesc=立即启动 PearUI
+
+english.StartupGroup=Startup:
+english.StartupDesc=Start PearUI as soon as I sign in (highest priority)
+english.TerminalGroup=Terminal and Linux commands:
+english.TerminalDesc=macOS-style Terminal: Windows Terminal with Command Prompt as the default, translucent look
+english.LinuxToolsDesc=Linux commands in Command Prompt (ls, grep, cat, touch, sed, awk, ...) - installs Git for Windows if needed
+english.SettingUpStatus=Setting up Terminal, Linux commands and start-up...
+english.RunProgramDesc=Start PearUI now
+
 [Tasks]
-Name: "startup";    Description: "Start PearUI as soon as I sign in (highest priority)"; GroupDescription: "Startup:"
-Name: "terminal";   Description: "macOS-style Terminal: Windows Terminal with Command Prompt as the default, translucent look"; GroupDescription: "Terminal and Linux commands:"
-Name: "linuxtools"; Description: "Linux commands in Command Prompt (ls, grep, cat, touch, sed, awk, ...) - installs Git for Windows if needed"; GroupDescription: "Terminal and Linux commands:"
+Name: "startup";    Description: "{cm:StartupDesc}"; GroupDescription: "{cm:StartupGroup}"
+Name: "terminal";   Description: "{cm:TerminalDesc}"; GroupDescription: "{cm:TerminalGroup}"
+Name: "linuxtools"; Description: "{cm:LinuxToolsDesc}"; GroupDescription: "{cm:TerminalGroup}"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -56,10 +74,10 @@ Name: "{userprograms}\PearUI"; Filename: "{app}\PearUI.exe"; WorkingDir: "{app}"
 [Run]
 Filename: "powershell.exe"; \
   Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\configure.ps1"" -InstallDir ""{app}""{code:ConfigureArgs}"; \
-  StatusMsg: "Setting up Terminal, Linux commands and start-up..."; Flags: runhidden waituntilterminated
+  StatusMsg: "{cm:SettingUpStatus}"; Flags: runhidden waituntilterminated
 ; An automatic update (PearUI itself starts the installer with /restart=1) brings PearUI back up when it is done.
 Filename: "{app}\PearUI.exe"; Flags: nowait; Check: RestartAfterUpdate
-Filename: "{app}\PearUI.exe"; Description: "Start PearUI now"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\PearUI.exe"; Description: "{cm:RunProgramDesc}"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 Filename: "powershell.exe"; \

@@ -162,10 +162,10 @@ public sealed partial class AllAppsWindow
     {
         var m = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.MousePoint };
         void Add(string h, Action a) { var mi = new MenuItem { Header = h }; mi.Click += (_, _) => a(); m.Items.Add(mi); }
-        Add("Open", () => OpenFolder(folder));
-        Add("Rename", () => OpenFolder(folder, rename: true));
+        Add("打开文件夹", () => OpenFolder(folder));
+        Add("重命名", () => OpenFolder(folder, rename: true));
         m.Items.Add(new Separator());
-        Add("Remove Folder (keep apps)", () => { Folders.Remove(folder); SaveFolders(); Rebuild(); });
+        Add("移除文件夹 (保留应用)", () => { Folders.Remove(folder); SaveFolders(); Rebuild(); });
         m.IsOpen = true;
     }
 
@@ -420,7 +420,7 @@ public sealed partial class AllAppsWindow
         var current = FolderOf(app.Aumid);
         if (current != null)
         {
-            Add($"Remove from “{current.Name}”", () =>
+            Add($"从“{current.Name}”中移除", () =>
             {
                 RemoveFromFolders(app.Aumid);
                 SaveFolders();
@@ -434,7 +434,7 @@ public sealed partial class AllAppsWindow
         foreach (var f in Folders.Where(f => AppsIn(f).Count >= 2).OrderBy(f => f.Name))
         {
             var folder = f;
-            Add($"Add to “{folder.Name}”", () => { RemoveFromFolders(app.Aumid); folder.Apps.Add(app.Aumid); SaveFolders(); Rebuild(); });
+            Add($"添加到“{folder.Name}”", () => { RemoveFromFolders(app.Aumid); folder.Apps.Add(app.Aumid); SaveFolders(); Rebuild(); });
         }
     }
 }

@@ -1,0 +1,107 @@
+name: Upstream Sync & Release
+
+on:
+  schedule:
+    # 每天 UTC 03:00 (北京时间 11:00) 自动检查一次上游
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 'Force build and release latest upstream version'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  check-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check latest upstream release
+        id: upstream
+        shell: pwsh
+        run: |
+          $repo = "guruswarupa/PearUI"
+          $uri = "https://api.github.com/repos/$repo/releases/latest"
+          $resp = Invoke-RestMethod -Uri $uri -Headers @{ "User-Agent" = "PearUI-Sync" }
+          $latestTag = $resp.tag_name
+          $version = $latestTag.TrimStart('v')
+          Write-Host "Upstream latest release: $latestTag (version: $version)"
+
+          # Check our own repository's latest release
+          $myRepo = "${{ github.repository }}"
+          $myLatestTag = ""
+          try {
+            $myResp = Invoke-RestMethod -Uri "https://api.github.com/repos/$myRepo/releases/latest" -Headers @{ "User-Agent" = "PearUI-Sync" }
+            $myLatestTag = $myResp.tag_name
+          } catch {
+            Write-Host "No release exists yet in this repository."
+          }
+          Write-Host "Current fork latest release: $myLatestTag"
+
+          $shouldBuild = ('${{ github.event.inputs.force_build }}' -eq 'true') -or ($latestTag -ne $myLatestTag)
+          "should_build=$shouldBuild" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "tag=$latestTag" >> $env:GITHUB_OUTPUT
+
+      - name: Checkout repository
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync upstream tags and code
+        if: steps.upstream.outputs.should_build == 'true'
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/guruswarupa/PearUI.git
+          git fetch upstream --tags
+          Write-Host "Merging upstream release tag ${{ steps.upstream.outputs.tag }}..."
+          git merge -X ours --no-edit "${{ steps.upstream.outputs.tag }}"
+
+      - name: Setup .NET SDK
+        if: steps.upstream.outputs.should_build == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install Inno Setup
+        if: steps.upstream.outputs.should_build == 'true'
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build localized installer
+        if: steps.upstream.outputs.should_build == 'true'
+        shell: pwsh
+        run: |
+          $ver = '${{ steps.upstream.outputs.version }}'
+          ./installer/build-installer.ps1 -Version $ver
+
+      - name: Tag and create Release
+        if: steps.upstream.outputs.should_build == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = '${{ steps.upstream.outputs.tag }}'
+          $ver = '${{ steps.upstream.outputs.version }}'
+          $file = Get-Item "dist/PearUI-Setup-*.exe" | Select-Object -First 1
+
+          # Create release notes
+          $notes = @"
+          ## PearUI 简体中文版 $ver
+
+          本版本自动同步自上游官方仓库 [guruswarupa/PearUI](https://github.com/guruswarupa/PearUI) 最新发布的发布版 $tag。
+          包含完整的中文本地化界面与 Inno Setup 简体中文安装引导向导。
+          "@
+
+          Set-Content -Path release-notes.md -Value $notes -Encoding utf8
+
+          # Push tag if not exists
+          git tag $tag -f
+          git push origin $tag -f
+
+          gh release create $tag $file.FullName --title "PearUI 简体中文版 $ver" --notes-file release-notes.md

@@ -35,14 +35,14 @@ internal sealed class UpdateWindow : OverlayWindow
     private readonly TextBlock _status = new() { Margin = new Thickness(0, 12, 0, 0), TextWrapping = TextWrapping.Wrap, FontSize = 12.5, Visibility = Visibility.Collapsed };
     private readonly ProgressBar _progress = new() { Height = 6, Margin = new Thickness(0, 12, 0, 0), Minimum = 0, Maximum = 1, Visibility = Visibility.Collapsed };
     private readonly Button _update = new() { Padding = new Thickness(22, 7, 22, 7), Margin = new Thickness(8, 0, 0, 0) };
-    private readonly Button _later = new() { Content = "Later", Padding = new Thickness(18, 7, 18, 7), Margin = new Thickness(8, 0, 0, 0) };
-    private readonly Button _skip = new() { Content = "Skip This Version", HorizontalAlignment = HorizontalAlignment.Left, Padding = new Thickness(14, 7, 14, 7) };
+    private readonly Button _later = new() { Content = "稍后提醒", Padding = new Thickness(18, 7, 18, 7), Margin = new Thickness(8, 0, 0, 0) };
+    private readonly Button _skip = new() { Content = "跳过此版本", HorizontalAlignment = HorizontalAlignment.Left, Padding = new Thickness(14, 7, 14, 7) };
     private bool _busy, _installing;
 
     private UpdateWindow(ReleaseInfo release) : base(SurfaceKind.Popup, noActivate: false)
     {
         _release = release;
-        Title = "PearUI Update";
+        Title = "PearUI 软件更新";
         FallbackCornerRadius = 12;
         Topmost = true;          // an update offer should not hide behind other windows
         ShowInTaskbar = true;
@@ -62,8 +62,8 @@ internal sealed class UpdateWindow : OverlayWindow
         var header = new StackPanel { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(24, 34, 24, 16) };
         var logo = Logo(76);
         if (logo != null) header.Children.Add(new Image { Source = logo, Width = 76, Height = 76, Margin = new Thickness(0, 0, 0, 12), HorizontalAlignment = HorizontalAlignment.Center });
-        header.Children.Add(new TextBlock { Text = $"PearUI {release.Version.ToString(3)} is available", FontSize = 20, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
-        header.Children.Add(new TextBlock { Text = $"You have {Updater.Current.ToString(3)}.", Opacity = 0.62, Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Center });
+        header.Children.Add(new TextBlock { Text = $"新版本 PearUI {release.Version.ToString(3)} 现已发布", FontSize = 20, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center });
+        header.Children.Add(new TextBlock { Text = $"当前已安装版本：{Updater.Current.ToString(3)}", Opacity = 0.62, Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Center });
         root.Children.Add(header);
 
         // ---- what's new, in a soft glass card ----
@@ -75,7 +75,7 @@ internal sealed class UpdateWindow : OverlayWindow
             var inner = new Grid();
             inner.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             inner.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-            inner.Children.Add(new TextBlock { Text = "What's new", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8) });
+            inner.Children.Add(new TextBlock { Text = "更新日志 / 新增特性", FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 8) });
             var scroll = new ScrollViewer
             {
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -94,7 +94,7 @@ internal sealed class UpdateWindow : OverlayWindow
         bottom.Children.Add(_progress);
         bottom.Children.Add(_status);
 
-        _update.Content = Updater.CanSelfUpdate ? "Update Now" : "Open Download Page";
+        _update.Content = Updater.CanSelfUpdate ? "立即更新" : "打开下载页面";
         _update.IsDefault = true;
         var buttons = new Grid { Margin = new Thickness(0, 18, 0, 0) };
         buttons.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -182,19 +182,19 @@ internal sealed class UpdateWindow : OverlayWindow
         _busy = true;
         _update.IsEnabled = _later.IsEnabled = _skip.IsEnabled = false;
         _progress.Visibility = _status.Visibility = Visibility.Visible;
-        _status.Text = "Downloading…";
+        _status.Text = "正在下载更新包…";
         try
         {
             string installer = await Updater.DownloadAsync(_release, new Progress<double>(p =>
             {
                 if (_installing) return;   // a late progress report must not overwrite the next message
                 _progress.Value = p;
-                _status.Text = $"Downloading… {p:P0}";
+                _status.Text = $"正在下载更新包… {p:P0}";
             }));
 
             _installing = true;
             _progress.IsIndeterminate = true;
-            _status.Text = "Installing. PearUI will restart in a moment…";
+            _status.Text = "正在安装更新。PearUI 即将自动重启…";
             await Task.Delay(400);
             Updater.RunInstaller(installer);
             App.Instance.Quit();   // the installer takes over and starts the new version
@@ -205,8 +205,8 @@ internal sealed class UpdateWindow : OverlayWindow
             _installing = false;
             _progress.IsIndeterminate = false;
             _progress.Visibility = Visibility.Collapsed;
-            _status.Text = "The update didn't work: " + ex.Message + " You can try again, or download it from the releases page.";
-            _update.Content = "Try Again";
+            _status.Text = "更新失败: " + ex.Message + " 您可以重试，或前往 GitHub Releases 页面手动下载安装包。";
+            _update.Content = "重试更新";
             _update.IsEnabled = _later.IsEnabled = _skip.IsEnabled = true;
         }
     }

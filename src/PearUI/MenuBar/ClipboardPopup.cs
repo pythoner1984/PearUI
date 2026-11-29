@@ -33,7 +33,7 @@ public sealed class ClipboardPopup : BarPopup
         searchBox.SetResourceReference(Border.BackgroundProperty, "Brush.Field");
         var hint = new TextBlock
         {
-            Text = "Type to search…", Opacity = 0.45, FontSize = 13, IsHitTestVisible = false,
+            Text = "输入关键词搜索剪贴板…", Opacity = 0.45, FontSize = 13, IsHitTestVisible = false,
             Margin = new Thickness(9, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
         };
         var field = new Grid();
@@ -47,7 +47,7 @@ public sealed class ClipboardPopup : BarPopup
         sep.SetResourceReference(Border.BackgroundProperty, "Brush.Separator");
 
         var footer = new StackPanel { Margin = new Thickness(0, 0, 0, 5) };
-        footer.Children.Add(MakeRow("Clear History (keeps pinned)", null, () => { ClipboardHistory.Instance.Clear(); Rebuild(); }, isAction: true));
+        footer.Children.Add(MakeRow("清空剪贴板历史 (保留已固定项)", null, () => { ClipboardHistory.Instance.Clear(); Rebuild(); }, isAction: true));
 
         var root = new StackPanel();
         root.Children.Add(searchBox);
@@ -77,7 +77,7 @@ public sealed class ClipboardPopup : BarPopup
         {
             _list.Children.Add(new TextBlock
             {
-                Text = q.Length == 0 ? "Nothing copied yet" : "No matches", Opacity = 0.5, FontSize = 13,
+                Text = q.Length == 0 ? "剪贴板历史为空，尚未拷贝任何内容" : "未找到匹配项", Opacity = 0.5, FontSize = 13,
                 Margin = new Thickness(14, 8, 14, 8),
             });
             return;
@@ -130,11 +130,11 @@ public sealed class ClipboardPopup : BarPopup
         var g = new TextBlock { Text = hint ?? "", FontSize = 12, Opacity = 0.5, Margin = new Thickness(12, 0, 4, 0), VerticalAlignment = VerticalAlignment.Center };
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Visibility = Visibility.Collapsed };
-        buttons.Children.Add(IconButton(entry.Pinned ? "\uE77A" : "\uE718", entry.Pinned ? "Unpin" : "Pin to the top", () =>
+        buttons.Children.Add(IconButton(entry.Pinned ? "\uE77A" : "\uE718", entry.Pinned ? "取消置顶" : "置顶固定在最前", () =>
         {
             ClipboardHistory.Instance.TogglePin(entry); Rebuild();
         }));
-        buttons.Children.Add(IconButton("\uE711", "Delete", () =>
+        buttons.Children.Add(IconButton("\uE711", "删除此记录", () =>
         {
             ClipboardHistory.Instance.Remove(entry); Rebuild();
         }));

@@ -133,7 +133,7 @@ public partial class DockWindow
     private void UpdateTooltipFor(Item it)
     {
         if (it == null) return;
-        NameTipText.Text = it.Kind == Kind.Trash ? "Move to Recycle Bin" : it.Kind == Kind.Downloads ? "Move to Downloads" : "Open with " + it.Name;
+        NameTipText.Text = it.Kind == Kind.Trash ? "移到废纸篓" : it.Kind == Kind.Downloads ? "移动到下载" : "用 " + it.Name + " 打开";
     }
 
     // ===================== Downloads stack =====================
