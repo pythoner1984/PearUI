@@ -659,20 +659,20 @@ public partial class SettingsWindow : Shell.OverlayWindow
         var tweaks = _tweakBoxes
             .Where(x => (x.Box.IsChecked == true) != Debloat.IsApplied(x.Tweak))
             .Select(x => (x.Tweak, Apply: x.Box.IsChecked == true)).ToList();
-        if (changes.Count == 0 && tweaks.Count == 0) { ServicesStatus.Text = "Nothing to change."; return; }
+        if (changes.Count == 0 && tweaks.Count == 0) { ServicesStatus.Text = "当前无需更改任何设置。"; return; }
 
         // Current-user registry changes need no permission; the rest goes to one elevated helper.
         foreach (var (t, apply) in tweaks) Debloat.ApplyUserPart(t, apply);
         var admin = tweaks.Where(x => x.Tweak.NeedsAdmin).Select(x => (x.Tweak.Id, x.Apply)).ToList();
-        if (changes.Count == 0 && admin.Count == 0) { BuildServices(); ServicesStatus.Text = "Done."; return; }
+        if (changes.Count == 0 && admin.Count == 0) { BuildServices(); ServicesStatus.Text = "已完成。"; return; }
 
-        ServicesStatus.Text = "Waiting for administrator permission…";
+        ServicesStatus.Text = "正在等待管理员权限授权…";
         ApplyServices.IsEnabled = false;
         Task.Run(() => OptionalServices.ApplyElevated(changes, admin)).ContinueWith(t => Dispatcher.Invoke(() =>
         {
             ApplyServices.IsEnabled = true;
             BuildServices();
-            ServicesStatus.Text = t.Result ? "Done. Some changes need a restart or sign-out." : "Cancelled. Administrator changes were not applied.";
+            ServicesStatus.Text = t.Result ? "已完成。部分优化选项可能需要重新登录或重启系统后生效。" : "已取消。未应用需要管理员权限的更改。";
         }));
     }
 
@@ -775,8 +775,8 @@ public partial class SettingsWindow : Shell.OverlayWindow
     {
         var dlg = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Add a program to the Dock",
-            Filter = "Programs and shortcuts|*.exe;*.lnk;*.appref-ms;*.bat;*.cmd|All files|*.*",
+            Title = "添加程序到程序坞 (Dock)",
+            Filter = "程序与快捷方式|*.exe;*.lnk;*.appref-ms;*.bat;*.cmd|所有文件|*.*",
             InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),
         };
         if (dlg.ShowDialog(this) != true) return;

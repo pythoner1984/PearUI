@@ -118,7 +118,7 @@ public sealed class OnboardingWindow : OverlayWindow
         _back.HorizontalAlignment = HorizontalAlignment.Left;
         _next.HorizontalAlignment = HorizontalAlignment.Right;
         _next.MinWidth = 130;
-        var hint = new TextBlock { Text = "\u2190 \u2192 to move", FontSize = 11, Opacity = 0.42, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 7, 0, 0) };
+        var hint = new TextBlock { Text = "\u2190 \u2192 键切换页面", FontSize = 11, Opacity = 0.42, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 7, 0, 0) };
         hint.SetResourceReference(TextBlock.ForegroundProperty, "Brush.Text");
         _center.Children.Add(_dots);
         _center.Children.Add(hint);
@@ -193,7 +193,7 @@ public sealed class OnboardingWindow : OverlayWindow
 
         bool last = index == _pages.Count - 1;
         _back.Visibility = index == 0 ? Visibility.Hidden : Visibility.Visible;
-        _next.Content = last ? "Get Started" : index == 0 ? "Let's go" : "Continue";
+        _next.Content = last ? "开始使用" : index == 0 ? "即刻体验" : "继续";
         BuildDots();
     }
 
@@ -232,51 +232,51 @@ public sealed class OnboardingWindow : OverlayWindow
         _pages.Add(() => Page(Hero("pear"),
             "欢迎使用 PearUI",
             "将 Mac、Linux 与 Windows 的精粹融合于一体：来自 Mac 的顶部菜单栏、程序坞 (Dock)、聚焦搜索与控制中心，" +
-            "and shortcuts and a shell from Linux. PearUI runs alongside File Explorer and never modifies system files. " +
-            "Let's take a quick look around. It takes less than a minute."));
+            "以及来自 Linux 的平铺桌面与高效快捷键。PearUI 与 Windows 资源管理器协同运行，绝不修改任何系统文件。" +
+            "让我们花不到一分钟的时间，快速了解各项核心功能。"));
 
         _pages.Add(() => Page(Hero("dock"),
             "菜单栏与程序坞 (Dock)",
             "顶部菜单栏展示当前前台应用名、电池电量、Wi‑Fi 网络、音量滑块以及时钟。" +
-            "The Dock hides until you push your pointer to the bottom edge. Hover over it and the icons grow. " +
-            "Right-click any icon for more.",
-            Hint("", "Dock", "Push the pointer to the bottom edge of the screen")));
+            "Dock 程序坞默认自动隐藏，将鼠标移动至屏幕底部即可呼出，悬停时图标将放大显示。" +
+            "右键点击任意图标可查看更多选项。",
+            Hint("", "程序坞 (Dock)", "将鼠标指针移动至屏幕底部边缘即可呼出")));
 
         _pages.Add(() => Page(Hero("search"),
             "快速搜索与应用启动台",
             "极速搜索应用、文件、系统设置，甚至进行即时数学计算；或在全屏启动台中浏览所有应用并分类到文件夹中。",
             Shortcut(KeysOf(S.LauncherHotkey), "全局搜索"),
-            Shortcut(new[] { "Win" }, "All Apps"),
+            Shortcut(new[] { "Win" }, "全部应用"),
             Shortcut(KeysOf(S.AllAppsHotkey), "全部应用启动台")));
 
         _pages.Add(() => Page(Hero("control"),
             "控制中心",
             "点击顶部菜单栏中的控制开关图标，即可快速调节音量、屏幕亮度、切换深色模式及媒体播放播控。" +
-            "Click Wi‑Fi or Bluetooth to turn them on or off, and right-click them to pick a network or device.",
-            Hint("", "Wi‑Fi and Bluetooth", "Left-click turns on or off, right-click chooses")));
+            "左键点击 Wi‑Fi 或蓝牙可直接开关，右键点击可快速选择网络或已配对设备。",
+            Hint("", "Wi‑Fi 与蓝牙", "鼠标左键快速开关，右键展开设备列表")));
 
         _pages.Add(() => Page(Hero("stage"),
             "台前调度与桌面手势",
             "在控制中心中开启“台前调度”，让当前正在使用的应用保持在中央，鼠标推至屏幕左边缘可随时唤出其他缩略图窗口。" +
-            "In All Apps, swipe with two fingers to change page and drag one app onto another to make a folder.",
-            Hint("", "Hot corners", "Bottom-left: all windows. Bottom-right: show the desktop")));
+            "在启动台中，双指轻扫可快速翻页，拖拽应用图标至另一个图标上即可轻松创建文件夹分类。",
+            Hint("", "触发角手势", "屏幕左下角：查看所有窗口；右下角：快速显示桌面")));
 
         _pages.Add(() => Page(Hero("desktops"),
             "如 Linux 平铺管理器般的虚拟桌面体验",
             "就像 i3、Hyprland 或 GNOME 一样：窗口分布在数字编号的虚拟桌面上，随时通过快捷键平滑切换或移动窗口，" +
-            "without touching the mouse. Every key is a shortcut you can change in Settings \u2192 Shortcuts.",
-            Shortcut(new[] { "Win", "1 \u2026 0" }, "Go to desktop 1\u201310"),
-            Shortcut(new[] { "Win", "Shift", "1 \u2026 0" }, "Move the window to a desktop"),
-            Shortcut(new[] { "Alt", "1 \u2026 0" }, "Jump to window 1\u201310 on this desktop"),
-            Hint("\uE7C4", "Dock order", "Windows are numbered like the Dock: left to right, pinned apps first")));
+            "双手无需离开键盘。所有快捷键均可在“设置 → 快捷键”中根据个人习惯自由更改。",
+            Shortcut(new[] { "Win", "1 \u2026 0" }, "切换至桌面 1~10"),
+            Shortcut(new[] { "Win", "Shift", "1 \u2026 0" }, "将当前窗口移至指定桌面"),
+            Shortcut(new[] { "Alt", "1 \u2026 0" }, "跳转至当前桌面的第 1~10 个窗口"),
+            Hint("\uE7C4", "程序坞顺序", "窗口按程序坞从左至右排序编号，常驻图标优先")));
 
         _pages.Add(() => Page(Hero("terminal"),
             "更多强大特性",
             "带磨砂毛玻璃质感并能记录历史命令的极速终端、可全文检索的剪贴板历史记录，" +
-            "and previews of an app's windows when you hover its icon in the Dock.",
+            "以及将鼠标悬停在程序坞图标上即可实时预览应用已打开的所有窗口。",
             Shortcut(KeysOf(KeysFor("terminal", "Win+T")), "极速终端"),
             Shortcut(KeysOf(KeysFor("clipboard", "Win+Shift+V")), "剪贴板历史"),
-            Hint("\uE7C4", "Window previews", "Hover over a Dock icon to peek at its windows")));
+            Hint("\uE7C4", "窗口实时预览", "鼠标悬停在程序坞图标上即可预览其所有窗口")));
 
         _pages.Add(PersonalizePage);
         _pages.Add(WallpaperPage);

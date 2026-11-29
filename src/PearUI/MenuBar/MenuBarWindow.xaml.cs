@@ -374,7 +374,7 @@ public partial class MenuBarWindow : OverlayWindow
     private void OnBackgroundChanged() => Dispatcher.BeginInvoke(() =>
     {
         int n = BackgroundAppService.Instance.Apps.Count;
-        BackgroundButton.ToolTip = n == 0 ? "Background apps" : $"Background apps ({n})";
+        BackgroundButton.ToolTip = n == 0 ? "后台运行的应用" : $"后台运行的应用 ({n})";
     });
 
     private void Background_Click(object sender, RoutedEventArgs e) => ToggleBarPopup(BackgroundButton, () => new BackgroundAppsPopup());

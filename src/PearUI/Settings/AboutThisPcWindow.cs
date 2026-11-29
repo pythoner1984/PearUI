@@ -397,28 +397,28 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         var sb = new StringBuilder();
         void Line(string label, string value) { if (!string.IsNullOrWhiteSpace(value)) sb.AppendLine($"{label}: {value}"); }
         sb.AppendLine(p.DeviceName);
-        Line("Model", (p.Manufacturer + " " + p.Model).Trim());
-        Line("Serial number", p.Serial);
-        Line("Windows", $"{p.OsName} {p.OsVersion} (build {p.OsBuild}, {p.OsArch})");
-        Line("Installed on", p.InstallDate);
-        Line("Up for", p.UptimeText);
+        Line("设备型号", (p.Manufacturer + " " + p.Model).Trim());
+        Line("序列号", p.Serial);
+        Line("操作系统", $"{p.OsName} {p.OsVersion} (版本号 {p.OsBuild}, {p.OsArch})");
+        Line("安装日期", p.InstallDate);
+        Line("持续运行时间", p.UptimeText);
         sb.AppendLine();
-        Line("Processor", $"{p.CpuName} ({p.CpuCores} 核心，{p.CpuThreads} 线程)");
-        Line("Memory", p.RamSummary);
+        Line("处理器", $"{p.CpuName} ({p.CpuCores} 核心，{p.CpuThreads} 线程)");
+        Line("内存", p.RamSummary);
         for (int i = 0; i < p.Modules.Count; i++)
         {
             var m = p.Modules[i];
-            Line($"  Slot {(m.Slot.Length > 0 ? m.Slot : (i + 1).ToString())}", $"{PcInfo.Bytes(m.Bytes)} {m.Type}-{m.SpeedMhz} {m.FormFactor} {m.Maker} {m.Part}".Trim());
+            Line($"  插槽 {(m.Slot.Length > 0 ? m.Slot : (i + 1).ToString())}", $"{PcInfo.Bytes(m.Bytes)} {m.Type}-{m.SpeedMhz} {m.FormFactor} {m.Maker} {m.Part}".Trim());
         }
-        if (p.RamSlots > p.Modules.Count) Line("  Empty slots", (p.RamSlots - p.Modules.Count).ToString());
+        if (p.RamSlots > p.Modules.Count) Line("  空闲插槽", (p.RamSlots - p.Modules.Count).ToString());
         sb.AppendLine();
-        foreach (var g in p.Gpus) Line("Graphics", $"{g.Name} {PcInfo.Bytes(g.VramBytes)} (driver {g.Driver})".Trim());
-        foreach (var d in p.Displays) Line("Display", $"{d.Name} {d.Resolution} {(d.RefreshHz > 1 ? d.RefreshHz + " Hz" : "")}".Trim());
+        foreach (var g in p.Gpus) Line("显卡", $"{g.Name} {PcInfo.Bytes(g.VramBytes)} (驱动版本 {g.Driver})".Trim());
+        foreach (var d in p.Displays) Line("显示器", $"{d.Name} {d.Resolution} {(d.RefreshHz > 1 ? d.RefreshHz + " Hz" : "")}".Trim());
         sb.AppendLine();
-        foreach (var d in p.Disks) Line("Drive", $"{d.Name}, {PcInfo.Bytes(d.Bytes)} {d.Kind} {d.Bus}".Trim());
-        foreach (var v in p.Volumes) Line("Volume", $"{v.Letter} {v.Label}: {PcInfo.Bytes(v.Bytes - v.FreeBytes)} used of {PcInfo.Bytes(v.Bytes)}");
-        if (p.HasBattery) Line("Battery", $"{p.BatteryPercent}%" + (p.BatteryDesignMwh > 0 && p.BatteryFullMwh > 0 ? $", health {(double)p.BatteryFullMwh / p.BatteryDesignMwh:P0}" : ""));
-        foreach (var n in p.Network) Line("Network", $"{n.Kind} {n.Ipv4} ({n.Mac})");
+        foreach (var d in p.Disks) Line("物理磁盘", $"{d.Name}, {PcInfo.Bytes(d.Bytes)} {d.Kind} {d.Bus}".Trim());
+        foreach (var v in p.Volumes) Line("磁盘分区", $"{v.Letter} {v.Label}: 已用 {PcInfo.Bytes(v.Bytes - v.FreeBytes)} / 共 {PcInfo.Bytes(v.Bytes)}");
+        if (p.HasBattery) Line("电池健康度", $"{p.BatteryPercent}%" + (p.BatteryDesignMwh > 0 && p.BatteryFullMwh > 0 ? $", 健康度 {(double)p.BatteryFullMwh / p.BatteryDesignMwh:P0}" : ""));
+        foreach (var n in p.Network) Line("网络适配器", $"{n.Kind} {n.Ipv4} ({n.Mac})");
         return sb.ToString();
     }
 
@@ -646,10 +646,10 @@ internal sealed class AboutThisPcWindow : OverlayWindow
         var p = _info;
         var cards = new List<UIElement>();
         if (p.WifiOn != null || p.WifiAdapter?.Length > 0)
-            cards.Add(TallCard(HardwareIcons.Wifi(130, p.WifiOn != false), "Wi-Fi", p.WifiOn == false ? "Off" : p.WifiNetwork?.Length > 0 ? $"Connected to {p.WifiNetwork}" : "On",
+            cards.Add(TallCard(HardwareIcons.Wifi(130, p.WifiOn != false), "Wi-Fi 无线网络", p.WifiOn == false ? "已关闭" : p.WifiNetwork?.Length > 0 ? $"已连接至 {p.WifiNetwork}" : "已开启",
                 Tidy(System.Text.RegularExpressions.Regex.Replace(p.WifiAdapter ?? "", @"^Wi-Fi \(|\)$", ""))));
         if (p.BluetoothAdapter != null)
-            cards.Add(TallCard(HardwareIcons.Bluetooth(130, p.BluetoothOn != false), "Bluetooth", p.BluetoothOn == false ? "Off" : p.BluetoothOn == true ? "On" : "", Tidy(p.BluetoothAdapter)));
+            cards.Add(TallCard(HardwareIcons.Bluetooth(130, p.BluetoothOn != false), "蓝牙", p.BluetoothOn == false ? "已关闭" : p.BluetoothOn == true ? "已开启" : "", Tidy(p.BluetoothAdapter)));
         foreach (var n in p.Network.Where(x => x.Kind != "Wi-Fi"))
         {
             string speed = n.SpeedBps > 0 ? (n.SpeedBps >= 1_000_000_000 ? $"{n.SpeedBps / 1_000_000_000.0:0.#} Gbps" : $"{n.SpeedBps / 1_000_000} Mbps") : "";

@@ -46,12 +46,12 @@ public static class NetworkMenus
         {
             if (await SystemStatus.GetRadioStateAsync(RadioKind.WiFi) != true)
             {
-                entries.Add(new GlassMenu.Entry("Wi‑Fi is turned off", Enabled: false));
+                entries.Add(new GlassMenu.Entry("Wi‑Fi 已关闭", Enabled: false));
             }
             else
             {
                 var adapter = await GetWifiAdapterAsync();
-                if (adapter == null) entries.Add(new GlassMenu.Entry("No Wi‑Fi adapter found", Enabled: false));
+                if (adapter == null) entries.Add(new GlassMenu.Entry("未找到 Wi‑Fi 无线网卡", Enabled: false));
                 else
                 {
                     string connected = null;
@@ -68,7 +68,7 @@ public static class NetworkMenus
                         .OrderByDescending(n => n.Connected).ThenByDescending(n => n.Bars).ThenBy(n => n.Ssid)
                         .Take(18).ToList();
 
-                    if (nets.Count == 0) entries.Add(new GlassMenu.Entry("No networks found", Enabled: false));
+                    if (nets.Count == 0) entries.Add(new GlassMenu.Entry("未找到可用无线网络", Enabled: false));
                     foreach (var n in nets)
                     {
                         var net = n;
@@ -79,15 +79,15 @@ public static class NetworkMenus
                     if (connected != null)
                     {
                         entries.Add(null);
-                        entries.Add(new GlassMenu.Entry("Disconnect from “" + connected + "”", Action: () => adapter.Disconnect()));
+                        entries.Add(new GlassMenu.Entry("断开与 “" + connected + "” 的连接", Action: () => adapter.Disconnect()));
                     }
                 }
             }
         }
-        catch { entries.Add(new GlassMenu.Entry("Couldn't list networks", Enabled: false)); }
+        catch { entries.Add(new GlassMenu.Entry("无法获取无线网络列表", Enabled: false)); }
 
         entries.Add(null);
-        entries.Add(new GlassMenu.Entry("Wi‑Fi Settings…", Action: () => Launch.Settings("network-wifi")));
+        entries.Add(new GlassMenu.Entry("Wi‑Fi 设置…", Action: () => Launch.Settings("network-wifi")));
         new GlassMenu(entries).ShowAt(x, y);
     }
 
@@ -144,23 +144,23 @@ public static class NetworkMenus
         try
         {
             if (await SystemStatus.GetRadioStateAsync(RadioKind.Bluetooth) != true)
-                entries.Add(new GlassMenu.Entry("Bluetooth is turned off", Enabled: false));
+                entries.Add(new GlassMenu.Entry("蓝牙已关闭", Enabled: false));
             else
             {
                 var devices = await ListBluetoothAsync();
-                if (devices.Count == 0) entries.Add(new GlassMenu.Entry("No paired devices", Enabled: false));
+                if (devices.Count == 0) entries.Add(new GlassMenu.Entry("未找到已配对的设备", Enabled: false));
                 foreach (var d in devices)
                 {
                     var dev = d;
-                    entries.Add(new GlassMenu.Entry(dev.Name, Gesture: dev.Connected ? "Connected" : "Connect",
+                    entries.Add(new GlassMenu.Entry(dev.Name, Gesture: dev.Connected ? "已连接" : "连接",
                         Action: async () => await SetBluetoothConnectedAsync(dev, !dev.Connected), Checked: dev.Connected));
                 }
             }
         }
-        catch { entries.Add(new GlassMenu.Entry("Couldn't list devices", Enabled: false)); }
+        catch { entries.Add(new GlassMenu.Entry("无法获取蓝牙设备列表", Enabled: false)); }
 
         entries.Add(null);
-        entries.Add(new GlassMenu.Entry("Bluetooth Settings…", Action: () => Launch.Settings("bluetooth")));
+        entries.Add(new GlassMenu.Entry("蓝牙设置…", Action: () => Launch.Settings("bluetooth")));
         new GlassMenu(entries).ShowAt(x, y);
     }
 
@@ -248,16 +248,16 @@ internal sealed class PasswordPrompt : OverlayWindow
 
     private PasswordPrompt(string ssid, bool wrong) : base(SurfaceKind.Popup, noActivate: false)
     {
-        Title = "PearUI Wi‑Fi Password";
+        Title = "PearUI Wi‑Fi 密码";
         Width = 340;
         SizeToContent = SizeToContent.Height;
         FallbackCornerRadius = 14;
 
         var panel = new StackPanel { Margin = new Thickness(20, 18, 20, 18) };
-        panel.Children.Add(new TextBlock { Text = $"Enter the password for “{ssid}”", FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
+        panel.Children.Add(new TextBlock { Text = $"请输入 “{ssid}” 的密码", FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap });
         var hint = new TextBlock
         {
-            Text = wrong ? "That password didn't work. Try again." : "The Wi‑Fi network is protected.",
+            Text = wrong ? "密码不正确，请重试。" : "此 Wi‑Fi 网络已加密保护。",
             FontSize = 12, Margin = new Thickness(0, 4, 0, 12), Opacity = wrong ? 1 : 0.6,
         };
         if (wrong) hint.Foreground = System.Windows.Media.Brushes.IndianRed;
@@ -272,8 +272,8 @@ internal sealed class PasswordPrompt : OverlayWindow
         panel.Children.Add(_box);
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
-        var cancel = new Button { Content = "Cancel", Style = (Style)Application.Current.FindResource("FlatButton"), Margin = new Thickness(0, 0, 8, 0) };
-        var join = new Button { Content = "Join", Style = (Style)Application.Current.FindResource("AccentButton"), IsDefault = true };
+        var cancel = new Button { Content = "取消", Style = (Style)Application.Current.FindResource("FlatButton"), Margin = new Thickness(0, 0, 8, 0) };
+        var join = new Button { Content = "连接", Style = (Style)Application.Current.FindResource("AccentButton"), IsDefault = true };
         cancel.Click += (_, _) => Finish(null);
         join.Click += (_, _) => Finish(_box.Password.Length > 0 ? _box.Password : null);
         buttons.Children.Add(cancel);

@@ -78,7 +78,7 @@ public sealed class CalendarPopup : BarPopup
             BuildEvents(); // shows "Loading…" until the calendars have been downloaded again
             _ = LoadAsync();
         });
-        refresh.ToolTip = "Refresh calendars";
+        refresh.ToolTip = "刷新日历";
         var headButtons = new StackPanel { Orientation = Orientation.Horizontal };
         headButtons.Children.Add(refresh);
         headButtons.Children.Add(addEvent);
@@ -201,31 +201,31 @@ public sealed class CalendarPopup : BarPopup
 
         if (_addingEvent)
         {
-            _listTitle.Text = "NEW EVENT";
+            _listTitle.Text = "新建日程";
             _events.Children.Add(EventForm());
             return;
         }
 
         if (_adding)
         {
-            _listTitle.Text = "ADD A CALENDAR";
+            _listTitle.Text = "添加日历";
             _events.Children.Add(AddPanel());
             return;
         }
 
         if (_selected is DateTime sel)
         {
-            _listTitle.Text = sel == DateTime.Today ? "TODAY" : sel.ToString("dddd, d MMMM", CultureInfo.CurrentCulture).ToUpper(CultureInfo.CurrentCulture);
+            _listTitle.Text = sel == DateTime.Today ? "今天" : sel.ToString("M月d日 dddd", CultureInfo.CurrentCulture);
             var items = _all.Where(e => e.Covers(sel)).ToList();
-            if (!Report(items.Count == 0 ? "No events" : null)) { foreach (var e in items) _events.Children.Add(EventRow(e)); AddAccountRow(); }
+            if (!Report(items.Count == 0 ? "暂无日程" : null)) { foreach (var e in items) _events.Children.Add(EventRow(e)); AddAccountRow(); }
             return;
         }
 
-        _listTitle.Text = "UPCOMING";
+        _listTitle.Text = "近期日程";
         var now = DateTime.Now;
         var end = DateTime.Today.AddDays(UpcomingDays);
         var upcoming = _all.Where(e => e.End > now && e.Start < end).ToList();
-        if (Report(upcoming.Count == 0 ? "No upcoming events in the next " + UpcomingDays + " days" : null)) return;
+        if (Report(upcoming.Count == 0 ? "未来 " + UpcomingDays + " 天内暂无日程" : null)) return;
 
         DateTime? lastDay = null;
         foreach (var e in upcoming)
@@ -234,8 +234,8 @@ public sealed class CalendarPopup : BarPopup
             if (lastDay != day)
             {
                 lastDay = day;
-                string label = day == DateTime.Today ? "Today" : day == DateTime.Today.AddDays(1) ? "Tomorrow"
-                    : day.ToString("dddd, d MMM", CultureInfo.CurrentCulture);
+                string label = day == DateTime.Today ? "今天" : day == DateTime.Today.AddDays(1) ? "明天"
+                    : day.ToString("M月d日 dddd", CultureInfo.CurrentCulture);
                 _events.Children.Add(new TextBlock { Text = label, FontSize = 12, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 4, 0, 4) });
             }
             _events.Children.Add(EventRow(e));
@@ -248,7 +248,7 @@ public sealed class CalendarPopup : BarPopup
     {
         if (!_loaded)
         {
-            _events.Children.Add(new TextBlock { Text = "Loading…", FontSize = 13, Opacity = 0.6 });
+            _events.Children.Add(new TextBlock { Text = "加载中…", FontSize = 13, Opacity = 0.6 });
             return true;
         }
         if (_error != null)
@@ -280,7 +280,7 @@ public sealed class CalendarPopup : BarPopup
         {
             _events.Children.Add(new TextBlock
             {
-                Text = "Use “+ Add calendar” above to connect your Google Calendar.", FontSize = 12.5, Opacity = 0.7,
+                Text = "点击上方的“+ 添加日历”以关联您的 Google 或 Outlook 日历。", FontSize = 12.5, Opacity = 0.7,
                 TextWrapping = TextWrapping.Wrap,
             });
             return;
@@ -296,7 +296,7 @@ public sealed class CalendarPopup : BarPopup
                 Text = f.Name, FontSize = 11.5, Opacity = 0.55, VerticalAlignment = VerticalAlignment.Center,
                 TextTrimming = TextTrimming.CharacterEllipsis,
             });
-            var remove = TextButton("Remove", () =>
+            var remove = TextButton("移除", () =>
             {
                 ICalFeeds.Remove(f);
                 _all = new(); _error = null; _selected = null;
@@ -352,8 +352,8 @@ public sealed class CalendarPopup : BarPopup
 
         var title = Field(_evTitle, v => _evTitle = v);
         title.Margin = new Thickness(0, 0, 0, 6);
-        title.ToolTip = "Title";
-        panel.Children.Add(Label("Title"));
+        title.ToolTip = "标题";
+        panel.Children.Add(Label("日程标题"));
         panel.Children.Add(title);
 
         // Date with previous/next day
@@ -363,15 +363,15 @@ public sealed class CalendarPopup : BarPopup
         dateRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         var dateText = new TextBlock
         {
-            Text = _evDate.ToString("ddd, d MMMM yyyy", CultureInfo.CurrentCulture), FontSize = 13, FontWeight = FontWeights.SemiBold,
+            Text = _evDate.ToString("yyyy年M月d日 dddd", CultureInfo.CurrentCulture), FontSize = 13, FontWeight = FontWeights.SemiBold,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
         };
-        var prev = NavButton("", () => { _evDate = _evDate.AddDays(-1); dateText.Text = _evDate.ToString("ddd, d MMMM yyyy", CultureInfo.CurrentCulture); });
-        var next = NavButton("", () => { _evDate = _evDate.AddDays(1); dateText.Text = _evDate.ToString("ddd, d MMMM yyyy", CultureInfo.CurrentCulture); });
+        var prev = NavButton("", () => { _evDate = _evDate.AddDays(-1); dateText.Text = _evDate.ToString("yyyy年M月d日 dddd", CultureInfo.CurrentCulture); });
+        var next = NavButton("", () => { _evDate = _evDate.AddDays(1); dateText.Text = _evDate.ToString("yyyy年M月d日 dddd", CultureInfo.CurrentCulture); });
         dateRow.Children.Add(prev);
         Grid.SetColumn(dateText, 1); dateRow.Children.Add(dateText);
         Grid.SetColumn(next, 2); dateRow.Children.Add(next);
-        panel.Children.Add(Label("Date"));
+        panel.Children.Add(Label("日期"));
         panel.Children.Add(dateRow);
 
         // Times
@@ -384,19 +384,19 @@ public sealed class CalendarPopup : BarPopup
         Grid.SetColumn(end, 2);
         times.Children.Add(start);
         times.Children.Add(end);
-        var allDay = new CheckBox { Content = "All day", IsChecked = _evAllDay, FontSize = 12.5, Margin = new Thickness(0, 0, 0, 6) };
+        var allDay = new CheckBox { Content = "全天日程", IsChecked = _evAllDay, FontSize = 12.5, Margin = new Thickness(0, 0, 0, 6) };
         allDay.SetResourceReference(Control.ForegroundProperty, "Brush.Text");
         allDay.Checked += (_, _) => { _evAllDay = true; times.Visibility = Visibility.Collapsed; timesLabel.Visibility = Visibility.Collapsed; };
         allDay.Unchecked += (_, _) => { _evAllDay = false; times.Visibility = Visibility.Visible; timesLabel.Visibility = Visibility.Visible; };
         panel.Children.Add(allDay);
-        timesLabel = Label("Starts · Ends");
+        timesLabel = Label("开始时间 · 结束时间");
         panel.Children.Add(timesLabel);
         panel.Children.Add(times);
         if (_evAllDay) { times.Visibility = Visibility.Collapsed; timesLabel.Visibility = Visibility.Collapsed; }
 
         var loc = Field(_evLocation, v => _evLocation = v);
         loc.Margin = new Thickness(0, 0, 0, 8);
-        panel.Children.Add(Label("Location (optional)"));
+        panel.Children.Add(Label("地点 (可选)"));
         panel.Children.Add(loc);
 
         if (_evMsg != null)
@@ -405,8 +405,8 @@ public sealed class CalendarPopup : BarPopup
         var buttons = new Grid();
         buttons.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         buttons.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var create = AccentButton("Add to Google Calendar", () => { CreateEvent(); return Task.CompletedTask; });
-        var cancel = TextButton("Cancel", () => { _addingEvent = false; BuildEvents(); });
+        var create = AccentButton("添加到 Google 日历", () => { CreateEvent(); return Task.CompletedTask; });
+        var cancel = TextButton("取消", () => { _addingEvent = false; BuildEvents(); });
         cancel.Margin = new Thickness(8, 0, 0, 0);
         Grid.SetColumn(cancel, 1);
         buttons.Children.Add(create);
@@ -422,7 +422,7 @@ public sealed class CalendarPopup : BarPopup
 
     private void CreateEvent()
     {
-        if (string.IsNullOrWhiteSpace(_evTitle)) { _evMsg = "Give the event a title."; BuildEvents(); return; }
+        if (string.IsNullOrWhiteSpace(_evTitle)) { _evMsg = "请输入日程标题。"; BuildEvents(); return; }
 
         string dates;
         if (_evAllDay)
@@ -430,7 +430,7 @@ public sealed class CalendarPopup : BarPopup
         else
         {
             if (!DateTime.TryParse(_evStart, CultureInfo.CurrentCulture, out var s) || !DateTime.TryParse(_evEnd, CultureInfo.CurrentCulture, out var e))
-            { _evMsg = "Couldn't read the times. Use something like 9:30 AM or 14:00."; BuildEvents(); return; }
+            { _evMsg = "无法识别输入的时间格式。请使用类似 9:30 或 14:00 的格式。"; BuildEvents(); return; }
             var from = _evDate.Date + s.TimeOfDay;
             var to = _evDate.Date + e.TimeOfDay;
             if (to <= from) to = to.AddDays(1) > from && e.TimeOfDay < s.TimeOfDay ? to.AddDays(1) : from.AddHours(1);
@@ -464,28 +464,28 @@ public sealed class CalendarPopup : BarPopup
     private UIElement AddPanel()
     {
         var panel = new StackPanel();
-        panel.Children.Add(new TextBlock { Text = "Add a calendar", FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
+        panel.Children.Add(new TextBlock { Text = "添加日历", FontSize = 13, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) });
 
         var steps = new TextBlock
         {
-            Text = "Google: Settings → your calendar → Integrate calendar → copy “Secret address in iCal format”." + Environment.NewLine +
-                   "Microsoft: Settings → Calendar → Shared calendars → Publish a calendar → copy the ICS link." + Environment.NewLine +
-                   "Then paste the link below.",
+            Text = "Google 日历：设置 → 选择日历 → 整合日历 → 复制“iCal 格式的私密地址”。" + Environment.NewLine +
+                   "Outlook 日历：设置 → 日历 → 共享日历 → 发布日历 → 复制 ICS 链接。" + Environment.NewLine +
+                   "然后将链接粘贴至下方输入框中：",
             FontSize = 12, Opacity = 0.7, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 8),
         };
         panel.Children.Add(steps);
 
-        var open = TextButton("Open Google Calendar settings", () =>
+        var open = TextButton("打开 Google 日历设置", () =>
         {
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://calendar.google.com/calendar/u/0/r/settings") { UseShellExecute = true }); } catch { }
         });
-        var openMs = TextButton("Open Outlook calendar settings", () =>
+        var openMs = TextButton("打开 Outlook 日历设置", () =>
         {
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("https://outlook.live.com/calendar/0/options/calendar/SharedCalendars") { UseShellExecute = true }); } catch { }
         });
         var links = new StackPanel { Orientation = Orientation.Horizontal };
-        open.Content = new TextBlock { Text = "Google settings", FontSize = 12.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
-        openMs.Content = new TextBlock { Text = "Outlook settings", FontSize = 12.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        open.Content = new TextBlock { Text = "Google 设置", FontSize = 12.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        openMs.Content = new TextBlock { Text = "Outlook 设置", FontSize = 12.5, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
         links.Children.Add(open);
         links.Children.Add(openMs);
         links.HorizontalAlignment = HorizontalAlignment.Left;
@@ -508,9 +508,9 @@ public sealed class CalendarPopup : BarPopup
         var buttons = new Grid();
         buttons.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         buttons.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var add = AccentButton("Add", async () =>
+        var add = AccentButton("添加", async () =>
         {
-            _addMessage = "Checking the link…";
+            _addMessage = "正在验证日历链接…";
             BuildEvents();
             string err = await ICalFeeds.AddAsync(_linkDraft);
             if (err != null) { _addMessage = err; BuildEvents(); return; }
@@ -519,7 +519,7 @@ public sealed class CalendarPopup : BarPopup
             BuildEvents();
             await LoadAsync();
         });
-        var cancel = TextButton("Cancel", () => { _adding = false; BuildEvents(); });
+        var cancel = TextButton("取消", () => { _adding = false; BuildEvents(); });
         Grid.SetColumn(cancel, 1);
         cancel.Margin = new Thickness(8, 0, 0, 0);
         buttons.Children.Add(add);
@@ -533,7 +533,7 @@ public sealed class CalendarPopup : BarPopup
         var bar = new Border { Width = 4, CornerRadius = new CornerRadius(2), Margin = new Thickness(0, 1, 10, 1) };
         bar.SetResourceReference(Border.BackgroundProperty, "Brush.Accent");
 
-        string time = e.AllDay ? "All day"
+        string time = e.AllDay ? "全天"
             : FormatTime(e.Start) + " – " + FormatTime(e.End);
         var texts = new StackPanel();
         texts.Children.Add(new TextBlock { Text = e.Subject, FontSize = 13, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis });

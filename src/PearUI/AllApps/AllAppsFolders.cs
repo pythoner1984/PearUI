@@ -95,13 +95,16 @@ public sealed partial class AllAppsWindow
         }
         bool Has(string n, params string[] parts) => parts.Any(p => n.StartsWith(p, StringComparison.OrdinalIgnoreCase));
 
-        Make("Windows Tools", n => Has(n, "Command Prompt", "Computer Management", "Component Services", "Control Panel",
+        Make("Windows 管理工具", n => Has(n, "Command Prompt", "Computer Management", "Component Services", "Control Panel",
             "Defragment", "Disk Cleanup", "Event Viewer", "iSCSI", "Local Security Policy", "ODBC", "Performance Monitor",
             "Print Management", "Recovery Drive", "Registry Editor", "Resource Monitor", "Services", "System Configuration",
             "System Information", "Task Scheduler", "Windows Memory", "Windows PowerShell", "Windows Fax", "Steps Recorder",
-            "Character Map", "Remote Desktop", "Task Manager", "Windows Tools", "Install Additional Tools"));
-        Make("Accessibility", n => Has(n, "Magnifier", "Narrator", "On-Screen Keyboard", "Live captions", "Voice access", "Windows Speech"));
-        Make("Developer", n => Has(n, "Git ", "Git Bash", "Git CMD", "Git GUI", "Node.js", "IDLE", "Python", "Android Studio",
+            "Character Map", "Remote Desktop", "Task Manager", "Windows Tools", "Install Additional Tools",
+            "命令提示符", "计算机管理", "组件服务", "控制面板", "碎片整理", "磁盘清理", "事件查看器", "本地安全策略", "性能监视器",
+            "打印管理", "恢复驱动器", "注册表编辑器", "资源监视器", "服务", "系统配置", "系统信息", "任务计划程序", "任务管理器"));
+        Make("辅助功能", n => Has(n, "Magnifier", "Narrator", "On-Screen Keyboard", "Live captions", "Voice access", "Windows Speech",
+            "放大镜", "讲述人", "屏幕键盘", "实时字幕", "语音访问"));
+        Make("开发人员工具", n => Has(n, "Git ", "Git Bash", "Git CMD", "Git GUI", "Node.js", "IDLE", "Python", "Android Studio",
             "Visual Studio", "Developer "));
         SettingsStore.Save(raiseEvent: false);
     }

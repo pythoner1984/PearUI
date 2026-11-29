@@ -82,20 +82,20 @@ public static class ShortcutActions
 
     /// <summary>"Switch to window 1" … "Switch to window 10": the actions behind Win+1 … Win+0.</summary>
     private static IEnumerable<ShortcutAction> SlotActions() =>
-        Enumerable.Range(1, WindowSlots.Count).Select(i => A("slot-" + i, GroupWindows, "Switch to window " + i, () => WindowSlots.Focus(i)));
+        Enumerable.Range(1, WindowSlots.Count).Select(i => A("slot-" + i, GroupWindows, "切换至第 " + i + " 个窗口", () => WindowSlots.Focus(i)));
 
     /// <summary>"Switch to desktop 1" … "Switch to desktop 10": the actions behind Win+Shift+1 … Win+Shift+0.</summary>
     private static IEnumerable<ShortcutAction> DesktopActions() =>
-        Enumerable.Range(1, VirtualDesktops.MaxDesktops).Select(i => A("desktop-" + i, GroupWindows, "Switch to desktop " + i, () => VirtualDesktops.GoTo(i)));
+        Enumerable.Range(1, VirtualDesktops.MaxDesktops).Select(i => A("desktop-" + i, GroupWindows, "切换至桌面 " + i, () => VirtualDesktops.GoTo(i)));
 
     /// <summary>"Move window to desktop 1" … "Move window to desktop 10": the actions behind Win+Shift+1 … Win+Shift+0.</summary>
     private static IEnumerable<ShortcutAction> MoveToDesktopActions() =>
-        Enumerable.Range(1, VirtualDesktops.MaxDesktops).Select(i => A("movedesktop-" + i, GroupWindows, "Move window to desktop " + i, () =>
+        Enumerable.Range(1, VirtualDesktops.MaxDesktops).Select(i => A("movedesktop-" + i, GroupWindows, "将窗口移动至桌面 " + i, () =>
         {
             IntPtr hwnd = WindowActions.Target();
             if (hwnd == IntPtr.Zero) return;
             if (!VirtualDesktops.MoveWindowTo(hwnd, i))
-                ShortcutToast.Show("Win+Shift+" + (i % 10), "Moving windows between desktops needs Windows 11 24H2 or newer");
+                ShortcutToast.Show("Win+Shift+" + (i % 10), "在桌面之间移动窗口需要 Windows 11 24H2 或更新版本");
         }));
 
     public static ShortcutAction Find(string id) => All.FirstOrDefault(a => a.Id == id);

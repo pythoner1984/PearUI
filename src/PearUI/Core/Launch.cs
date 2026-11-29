@@ -54,19 +54,19 @@ public static class Launch
 
     public static void Restart()
     {
-        if (Confirm("Are you sure you want to restart your computer now?", "Restart"))
+        if (Confirm("您确定要立即重新启动计算机吗？", "重启"))
             Process.Start(new ProcessStartInfo("shutdown", "/r /t 0") { CreateNoWindow = true, UseShellExecute = false });
     }
 
     public static void ShutDown()
     {
-        if (Confirm("Are you sure you want to shut down your computer now?", "Shut Down"))
+        if (Confirm("您确定要立即关闭计算机吗？", "关机"))
             Process.Start(new ProcessStartInfo("shutdown", "/s /t 0") { CreateNoWindow = true, UseShellExecute = false });
     }
 
     public static void LogOut()
     {
-        if (Confirm($"Are you sure you want to sign out {Environment.UserName}?", "Log Out"))
+        if (Confirm($"您确定要注销当前用户 {Environment.UserName} 吗？", "注销"))
             Process.Start(new ProcessStartInfo("shutdown", "/l") { CreateNoWindow = true, UseShellExecute = false });
     }
 
