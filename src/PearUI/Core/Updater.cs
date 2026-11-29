@@ -16,7 +16,7 @@ internal sealed record ReleaseInfo(Version Version, string Tag, string Notes, st
 /// </summary>
 internal static class Updater
 {
-    private const string Repo = "guruswarupa/PearUI";
+    private const string Repo = "pythoner1984/PearUI";
     private static readonly HttpClient Http = CreateClient();
 
     // For testing the update flow against a local server. Not used in normal operation.
